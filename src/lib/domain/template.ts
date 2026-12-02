@@ -1,9 +1,8 @@
 /**
  * WhatsApp message template (SPEC §8.3). A plain string substitution:
- * values are inserted as-is and never evaluated.
+ * values are inserted as-is and never evaluated. No imports: this module is
+ * also bundled into the settings page for the live preview.
  */
-import { z } from 'zod';
-import { toWaMeDigits } from './phone';
 
 export const DEFAULT_MESSAGE_TEMPLATE = [
   'Assalam o Alaikum {customer_name}! 🙏',
@@ -23,15 +22,6 @@ export function renderTemplate(template: string, values: TemplateValues): string
   return template.replace(PLACEHOLDER_RE, (_m, key: keyof TemplateValues) => values[key]);
 }
 
-export const MESSAGE_TEMPLATE_MAX = 1000;
-
-export const messageTemplateSchema = z
-  .string()
-  .trim()
-  .min(1, 'Template is required')
-  .max(MESSAGE_TEMPLATE_MAX, `Template must be at most ${MESSAGE_TEMPLATE_MAX} characters`)
-  .refine((t) => t.includes('{link}'), { message: 'Template must contain {link}' });
-
 export function waMeUrl(e164: string, message: string): string {
-  return 'https://wa.me/' + toWaMeDigits(e164) + '?text=' + encodeURIComponent(message);
+  return 'https://wa.me/' + e164.replace(/^\+/, '') + '?text=' + encodeURIComponent(message);
 }

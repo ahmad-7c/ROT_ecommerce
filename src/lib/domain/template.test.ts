@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_MESSAGE_TEMPLATE, messageTemplateSchema, renderTemplate, waMeUrl } from './template';
+import { DEFAULT_MESSAGE_TEMPLATE, renderTemplate, waMeUrl } from './template';
+import { messageTemplateSchema } from './template-schema';
 
 const values = {
   customer_name: 'Ayesha',
