@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: rto
+          POSTGRES_PASSWORD: rto
+          POSTGRES_DB: rto_guard_test
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rto -d rto_guard_test"
+          --health-interval 2s --health-timeout 3s --health-retries 20
+    env:
+      # Throwaway CI-only values (not secrets): the test DB lives only in this job.
+      DATABASE_URL: postgres://rto:rto@localhost:5433/rto_guard_test
+      DATABASE_PREPARE: "true"
+      APP_URL: http://localhost:3000
+      CONFIRM_TOKEN_SECRET: ci-only-confirm-token-secret-not-used-anywhere-else-000
+      IP_HASH_SALT: ci-only-ip-hash-salt-not-used-anywhere-else-0000000000000
+      LOG_LEVEL: silent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test:unit:coverage
+      - name: Integration tests
+        run: pnpm exec vitest run --project integration
+      - name: Build
+        run: pnpm build
