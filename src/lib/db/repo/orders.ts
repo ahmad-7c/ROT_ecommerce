@@ -72,7 +72,7 @@ export async function listOrders(storeId: string, f: OrderFilters, now: Date) {
       })
       .from(orders)
       .where(where)
-      .orderBy(desc(orders.createdAt), desc(orders.id))
+      .orderBy(desc(orders.createdAt), desc(orders.externalOrderId), desc(orders.id))
       .limit(PAGE_SIZE)
       .offset((page - 1) * PAGE_SIZE),
     db.select({ n: count() }).from(orders).where(where),

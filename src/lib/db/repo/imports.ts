@@ -65,8 +65,9 @@ export async function importOrders(
         .returning({ id: orders.id, score: orders.riskScore, level: orders.riskLevel });
       imported += inserted.length;
       const events = inserted.flatMap((o) => [
-        { storeId, orderId: o.id, type: 'imported' as const, actor: 'seller' as const, actorUserId: input.userId, metadata: { batchId: batch.id } },
-        { storeId, orderId: o.id, type: 'scored' as const, actor: 'system' as const, metadata: { score: o.score, level: o.level, version: 'v1' } },
+        // Explicit times keep the timeline order stable (now() is the same for the whole transaction).
+        { storeId, orderId: o.id, type: 'imported' as const, actor: 'seller' as const, actorUserId: input.userId, metadata: { batchId: batch.id }, createdAt: now },
+        { storeId, orderId: o.id, type: 'scored' as const, actor: 'system' as const, metadata: { score: o.score, level: o.level, version: 'v1' }, createdAt: new Date(now.getTime() + 1) },
       ]);
       for (const ev of chunks(events)) await tx.insert(orderEvents).values(ev);
     }
