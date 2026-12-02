@@ -312,7 +312,7 @@ export async function markReturned(
   });
 }
 
-/** Recompute risk for the customers' open orders; writes a `rescored` event when the score changes. */
+/** Recompute risk for the customers' open orders; writes a `rescored` event (from → to) for each. */
 export async function rescoreOpenOrders(
   tx: Tx,
   storeId: string,
