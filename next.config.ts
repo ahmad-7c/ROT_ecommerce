@@ -28,6 +28,16 @@ const nextConfig: NextConfig = {
   // prerendering, so we keep the simpler fully-dynamic model.
   cacheComponents: false,
   poweredByHeader: false,
+  // Dev-only request/Server Function logs would print confirmation tokens
+  // (in /c/<token> URLs and action arguments). Keep them out (SPEC §10.7).
+  logging: {
+    incomingRequests: { ignore: [/^\/c\//] },
+    serverFunctions: false,
+  },
+  experimental: {
+    // CSV imports are up to 5 MB (SPEC §9.2) plus multipart overhead.
+    serverActions: { bodySizeLimit: '6mb' },
+  },
   serverExternalPackages: ['@node-rs/argon2', 'pino'],
   turbopack: {
     rules: {
