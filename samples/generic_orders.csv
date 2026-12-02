@@ -1,0 +1,29 @@
+order_id,customer_name,phone,address,city,cod_amount,items,order_date
+#1001,Ayesha Khan,0300-1234567,"House 12, Street 5, Gulberg III",Lahore,"Rs 2,499",Black Hoodie (L) ×1,01/12/2026
+#1002,Bilal Ahmed,03211234568,"Flat 4B, Block 7, Clifton",Karachi,3200,"Kurta (M) ×1, Shalwar ×1",2026-12-01
+#1003,Sana Malik,+92 333 1234569,"H# 45, Sector G-9/2",Islamabad,1850,Lawn Suit 3pc ×1,2026-12-01T10:15:00+05:00
+#1004,Usman Tariq,0345 1234570,"Plot 22, Phase 5, DHA",Karachi,4999,Sneakers (42) ×1,
+#1005,Hira Shah,03001234571,"Near Jamia Masjid, Mohalla Islampura",Sialkot,1200,Hijab ×2,01/12/2026
+#1006,Kamran Ali,0301-1234572,"Street 9, Satellite Town",rwp,2750,Wallet ×1,01/12/2026
+#1007,Fatima Noor,0322-1234573,"House 3, Gali 4, Model Colony",Faisalabad,999,Phone Case ×1,02/12/2026
+#1008,Zain Abbas,12345,"House 17, Block C, Johar Town",Lahore,1999,Cap ×2,02/12/2026
+#1009,Maryam Iqbal,not-a-phone,"Apartment 6, Bahria Heights, Bahria Town",Rawalpindi,2299,Perfume 50ml ×1,02/12/2026
+#1010,Hamza Butt,0300 12,Cantt area,Multan,1599,Watch Strap ×1,02/12/2026
+#1011,Nadia Hussain,042-35761234,"House 5, Main Boulevard, Gulberg II",Lahore,3499,Bedsheet Set ×1,02/12/2026
+#1012,Ali Raza,0333-7654321,"House 10, Street 14, F-10/2",Islamabad,1450,Mug ×2,02/12/2026
+#1013,Ali Raza,03337654321,"House 10, Street 14, F-10/2",Islamabad,2100,Hoodie (XL) ×1,02/12/2026
+#1014,Saad Javed,0312-1112223,Gulshan,Karachi,1300,Socks ×3,02/12/2026
+#1015,Amna Riaz,0315-2223334,DHA Lahore,Lahore,1700,Scarf ×1,02/12/2026
+#1016,test,0316-3334445,"House 1, Street 1, Garden Town",Lahore,999,Keychain ×1,02/12/2026
+#1017,Omer Farooq,0317-4445556,"House 77, Street 3, E-7",Islamabad,"Rs 45,000",Smart Watch ×1,02/12/2026
+#1018,Rabia Anwar,0318-5556667,"House 9, Block D, North Nazimabad",Karachi,,Handbag ×1,02/12/2026
+#1019,Junaid Akhtar,0319-6667778,"House 2, Street 8, Hayatabad",Peshawar,-500,Belt ×1,02/12/2026
+#1020,Mehwish Baig,0320-7778889,"House 14, Main Bazaar Road",Skardu,2199,Shawl ×1,02/12/2026
+#1021,Tariq Mehmood,0300-8889990,"House 31, Street 6, Wapda Town",Gujranwala,2650,Trousers ×2,02/12/2026
+#1022,Saima Yousaf,0301-9990001,"House 50, Block B, Satellite Town",Sargodha,1899,Abaya ×1,02/12/2026
+#1023,Faisal Qureshi,0302-1010101,"House 6, Street 11, Cantt",Sukkur,3100,Jacket ×1,02/12/2026
+#1024,Iqra Saleem,0303-2020202,"Flat 12, Askari 11, Near Bedian Road",Lahore,2450,Lipstick Set ×1,02/12/2026
+#1025,Waqas Haider,0304-3030303,"House 19, Street 4, Officers Colony",Bahawalpur,1750,Polo Shirt ×2,02/12/2026
+#1026,Rimsha Zafar,0305-4040404,"House 8, Gali 2, Mohalla Rehmanpura",Gujrat,1199,Earrings ×1,02/12/2026
+#1027,Adeel Siddiqui,0306-5050505,"House 23, Block 13-D, Gulshan-e-Iqbal",khi,2899.50,Backpack ×1,02/12/2026
+#1028,Kiran Aslam,0307-6060606,"House 40, Street 7, Shadman",Lahore,1999,Sandals (38) ×1,2026-11-30T15:30:00+05:00

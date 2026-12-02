@@ -1,0 +1,17 @@
+Name,Email,Financial Status,Paid at,Fulfillment Status,Currency,Subtotal,Shipping,Total,Created at,Lineitem quantity,Lineitem name,Lineitem price,Billing Name,Billing Phone,Shipping Name,Shipping Address1,Shipping Address2,Shipping City,Shipping Country,Shipping Phone,Payment Method,Phone
+#2001,ayesha@example.com,pending,,unfulfilled,PKR,4300.00,200.00,4500.00,2026-12-01 14:23:45 +0500,1,Lawn Suit 3pc,2500.00,Ayesha Khan,,Ayesha Khan,House 12 Street 5,Gulberg III,Lahore,PK,0300-1234567,Cash on Delivery (COD),
+#2001,,,,,,,,,,2,Dupatta,600.00,,,,,,,,,,
+#2001,,,,,,,,,,1,Clutch,600.00,,,,,,,,,,
+#2002,bilal@example.com,pending,,unfulfilled,PKR,3000.00,200.00,3200.00,2026-12-01 15:10:00 +0500,1,Kurta (M),3000.00,Bilal Ahmed,,Bilal Ahmed,Flat 4B Block 7,Clifton Block 2,Karachi,PK,+92 321 1234568,Cash on Delivery (COD),
+#2003,sana@example.com,pending,,unfulfilled,PKR,1650.00,200.00,1850.00,2026-12-01 16:00:00 +0500,1,Hand Cream,1650.00,Sana Malik,,Sana Malik,"H# 45, Sector G-9/2",,Islamabad,PK,,Cash on Delivery (COD),03331234569
+#2004,usman@example.com,paid,2026-12-01 16:30:00 +0500,unfulfilled,PKR,4799.00,200.00,4999.00,2026-12-01 16:29:00 +0500,1,Sneakers (42),4799.00,Usman Tariq,03451234570,Usman Tariq,"Plot 22, Phase 5, DHA",,Karachi,PK,03451234570,Shopify Payments,
+#2005,hira@example.com,pending,,unfulfilled,PKR,1000.00,200.00,1200.00,2026-12-01 17:45:00 +0500,2,Hijab,350.00,Hira Shah,,Hira Shah,"Near Jamia Masjid, Mohalla Islampura",,Sialkot,PK,0300 1234571,COD,
+#2005,,,,,,,,,,1,Hijab Pins,300.00,,,,,,,,,,
+#2006,kamran@example.com,pending,,unfulfilled,PKR,2550.00,200.00,2750.00,2026-12-01 18:05:00 +0500,1,Leather Wallet,2550.00,Kamran Ali,0301-1234572,Kamran Ali,"Street 9, Satellite Town",,Rawalpindi,PK,,Cash on Delivery (COD),
+#2007,fatima@example.com,pending,,unfulfilled,PKR,799.00,200.00,999.00,2026-12-02 09:12:00 +0500,1,Phone Case,799.00,Fatima Noor,,Fatima Noor,"House 3, Gali 4, Model Colony",,Faisalabad,PK,0322-1234573,Cash on Delivery (COD),
+#2008,zain@example.com,pending,,unfulfilled,PKR,1799.00,200.00,1999.00,2026-12-02 09:40:00 +0500,1,Cap,1799.00,Zain Abbas,,Zain Abbas,"House 17, Block C",Johar Town,Lahore,PK,0300-8889990,Cash on Delivery (COD),
+#2009,maryam@example.com,paid,2026-12-02 10:00:00 +0500,unfulfilled,PKR,2099.00,200.00,2299.00,2026-12-02 09:59:00 +0500,1,Perfume 50ml,2099.00,Maryam Iqbal,,Maryam Iqbal,"Apartment 6, Bahria Heights",Bahria Town,Rawalpindi,PK,0301-9990001,Shopify Payments,
+#2010,hamza@example.com,pending,,unfulfilled,PKR,5800.00,200.00,6000.00,2026-12-02 11:20:00 +0500,1,Smart Watch,5000.00,Hamza Butt,,Hamza Butt,"House 88, Street 2",Cantt,Multan,PK,0302-1010101,Cash on Delivery (COD),
+#2010,,,,,,,,,,2,Watch Strap,400.00,,,,,,,,,,
+#2011,nadia@example.com,pending,,unfulfilled,PKR,3299.00,200.00,3499.00,2026-12-02 12:00:00 +0500,1,Bedsheet Set,3299.00,Nadia Hussain,,Nadia Hussain,"House 5, Main Boulevard",Gulberg II,Lahore,PK,0303-2020202,Cash on Delivery (COD),
+#2012,ali@example.com,pending,,unfulfilled,PKR,1250.00,200.00,1450.00,2026-12-02 12:30:00 +0500,2,Mug,625.00,Ali Raza,,Ali Raza,"House 10, Street 14",F-10/2,Islamabad,PK,0333-7654321,Cash on Delivery (COD),
