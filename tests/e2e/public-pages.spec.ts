@@ -6,6 +6,10 @@ test.use({ viewport: { width: 390, height: 844 } });
 test('visitors can read how it works, the policy, and reach support', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Every order is recorded/ })).toBeVisible();
+  // The calculator answers with the visitor's own numbers.
+  await expect(page.getByTestId('month-loss')).toHaveText('Rs 32,000');
+  await page.getByLabel('How many come back out of 100').fill('10');
+  await expect(page.getByTestId('month-loss')).toHaveText('Rs 16,000');
   await page.getByRole('link', { name: 'Read the privacy policy' }).click();
   await expect(page.getByRole('heading', { name: 'Our guarantee' })).toBeVisible();
   await page.getByRole('link', { name: 'Report an issue' }).click();

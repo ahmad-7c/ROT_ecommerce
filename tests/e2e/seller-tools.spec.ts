@@ -35,6 +35,9 @@ test('a new seller adds, sends and fixes orders on a phone', async ({ page, cont
 
   // Import a file that contains an invalid phone.
   await page.goto('/dashboard/import');
+  await expect(page.getByRole('heading', { name: 'Where do your orders come in?' })).toBeVisible();
+  await page.getByText('Excel or Google Sheets').click();
+  await expect(page.getByText('Excel files ending in .xlsx will not work.')).toBeVisible();
   await page.getByLabel('CSV file').setInputFiles({
     name: 'two.csv',
     mimeType: 'text/csv',
@@ -72,7 +75,7 @@ test('a new seller adds, sends and fixes orders on a phone', async ({ page, cont
   await expect(page.getByRole('heading', { name: 'Does confirming help?' })).toBeVisible();
 
   // No sideways scrolling on a phone.
-  for (const path of ['/dashboard', '/dashboard/queue', '/dashboard/insights', '/dashboard/settings', '/dashboard/orders/new']) {
+  for (const path of ['/dashboard', '/dashboard/queue', '/dashboard/insights', '/dashboard/settings', '/dashboard/import', '/dashboard/orders/new']) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
   }
