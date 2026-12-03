@@ -16,6 +16,8 @@ Cash on Delivery is the default in Pakistani e-commerce, and a large share of CO
 
 The send queue, follow-up reminders, manual orders, insights, phone fixing and guided onboarding were added after v1 and go beyond SPEC.md. They need no schema change and no new dependency.
 
+Public pages: the landing page explains the process with pictures, `/privacy` holds the data policy, and `/contact` covers questions, issues and feature requests (email and WhatsApp links only; nothing is stored). Contact details live in `src/lib/ui/contact.ts`. Keep `/privacy` true whenever storage, logging or hosting changes.
+
 Full specification: [SPEC.md](SPEC.md) · Decisions: [docs/adr](docs/adr)
 
 ## Architecture
