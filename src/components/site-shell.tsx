@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { Brand } from '@/components/brand';
+import { display } from '@/lib/ui/fonts';
 
 /** Header and footer shared by the public text pages (privacy, contact). */
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-1 flex-col">
+    <div className={`${display.variable} flex flex-1 flex-col`}>
       <header className="bg-sidebar text-sidebar-foreground">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 lg:px-8">
           <Link href="/" aria-label="RTO Guard home">

@@ -134,7 +134,7 @@ export function CostCompare() {
         <h3 className="font-semibold">Shipping without asking</h3>
         <Route steps={[{ icon: Package, label: 'Packed' }, { icon: Truck, label: 'Shipped' }, { icon: X, label: 'Refused' }, { icon: RotateCcw, label: 'Returned' }]} />
         <p>
-          You pay delivery there and back. <strong>Rs 500 lost</strong> and your stock is stuck on the road.
+          You pay delivery there and back. <strong>Rs 500 gone on delivery alone</strong>, and your stock is stuck on the road.
         </p>
       </div>
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950">

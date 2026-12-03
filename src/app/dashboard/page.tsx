@@ -86,7 +86,7 @@ export default async function OrdersPage({ searchParams }: PageProps<'/dashboard
                 </p>
                 <p className="text-sm text-sidebar-foreground/80">Go one by one, riskiest first.</p>
               </div>
-              <Link href="/dashboard/queue" className={buttonVariants({ size: 'lg', className: 'bg-emerald-400 text-emerald-950 hover:bg-emerald-300' })}>
+              <Link href="/dashboard/queue" className={buttonVariants({ size: 'lg', className: 'bg-tape text-tape-foreground hover:bg-tape/85' })}>
                 <Send aria-hidden /> Start sending
               </Link>
             </div>
