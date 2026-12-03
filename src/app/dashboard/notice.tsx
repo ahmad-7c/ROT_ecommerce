@@ -11,6 +11,9 @@ const MESSAGES: Record<string, (n: number, skipped: number) => string> = {
   cancelled: () => 'Order cancelled.',
   invalid_state: () => "That change isn't allowed in the order's current state.",
   none_selected: () => 'Select at least one order first.',
+  added: () => 'Order added and scored. Send the confirmation link below.',
+  bad_phone: () => 'Enter a Pakistani mobile number, e.g. 0300 1234567.',
+  phone_fixed: () => 'Phone fixed. You can now send the confirmation link.',
   saved: () => 'Settings saved.',
 };
 

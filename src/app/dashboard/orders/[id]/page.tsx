@@ -3,13 +3,15 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
 import { ConfirmationBadge, DidNotOrderBadge, FulfillmentBadge, RiskBadge } from '@/components/status-badges';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { requireSession } from '@/lib/auth/session';
 import { customerHistory, getOrder, getOrderEvents } from '@/lib/db/repo/orders';
 import { formatRupees } from '@/lib/domain/money';
 import { CANCEL_REASON_LABELS, parseCancelReason } from '@/lib/domain/text';
 import { confirmationView, formatPkt } from '@/lib/ui/format';
-import { fulfillmentAction, sellerCancelAction, sellerConfirmAction } from '../../actions';
+import { fixPhoneAction, fulfillmentAction, sellerCancelAction, sellerConfirmAction } from '../../actions';
 import { ConfirmSubmit, LinkActions } from '../../client-bits';
 import { Notice } from '../../notice';
 
@@ -75,7 +77,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<'/da
               <dd>
                 {order.phoneE164 ?? (
                   <span className="text-destructive">
-                    {order.phoneRaw || '(empty)'} — Invalid phone. Call or fix manually.
+                    {order.phoneRaw || '(empty)'} (invalid)
                   </span>
                 )}
               </dd>
@@ -149,7 +151,18 @@ export default async function OrderPage({ params, searchParams }: PageProps<'/da
             (order.phoneE164 ? (
               <LinkActions orderId={order.id} canSend />
             ) : (
-              <p className="text-sm text-destructive">Invalid phone. Call or fix manually.</p>
+              <form action={fixPhoneAction} className="flex flex-col gap-2 rounded-xl bg-muted p-4">
+                <input type="hidden" name="orderId" value={order.id} />
+                <label htmlFor="phone" className="font-medium">
+                  This number can&apos;t receive WhatsApp. Enter the correct mobile number.
+                </label>
+                <div className="flex max-w-sm gap-2">
+                  <Input id="phone" name="phone" type="tel" inputMode="tel" placeholder="0300 1234567" maxLength={40} required className="bg-card" />
+                  <Button type="submit" className="h-10">
+                    Save number
+                  </Button>
+                </div>
+              </form>
             ))}
           <div className="flex flex-wrap gap-2">
             {undecided && (

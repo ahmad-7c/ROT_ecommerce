@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { getSession } from '@/lib/auth/session';
 import { loginAction } from '../actions';
 import { AuthForm } from '../auth-form';
@@ -11,12 +10,9 @@ export const metadata: Metadata = { title: 'Log in' };
 export default async function LoginPage() {
   if (await getSession()) redirect('/dashboard');
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center p-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Log in to RTO Guard</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
+    <main className="mx-auto flex w-full max-w-md flex-col justify-center p-6">
+      <h1 className="mb-6 text-2xl font-semibold tracking-tight">Log in to RTO Guard</h1>
+      <div className="flex flex-col gap-6">
           <AuthForm
             action={loginAction}
             submitLabel="Log in"
@@ -31,8 +27,7 @@ export default async function LoginPage() {
               Create a store
             </Link>
           </p>
-        </CardContent>
-      </Card>
+      </div>
     </main>
   );
 }

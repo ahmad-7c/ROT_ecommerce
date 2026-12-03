@@ -48,7 +48,7 @@ export function SettingsForm({ initial }: { initial: Initial }) {
         />
         {err('messageTemplate')}
         <p className="text-xs text-muted-foreground">Preview</p>
-        <pre className="whitespace-pre-wrap rounded-lg bg-muted p-3 text-sm">{preview}</pre>
+        <pre className="max-w-md whitespace-pre-wrap rounded-2xl rounded-tl-sm bg-emerald-100 p-4 font-sans text-sm text-emerald-950">{preview}</pre>
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">

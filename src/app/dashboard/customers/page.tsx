@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { PageHeader } from '@/components/page-header';
+import { Card, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { requireSession } from '@/lib/auth/session';
 import { listRepeatRefusers } from '@/lib/db/repo/customers';
@@ -12,13 +13,12 @@ export default async function CustomersPage() {
   const { storeId } = await requireSession();
   const rows = await listRepeatRefusers(storeId);
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Repeat refusers</CardTitle>
-        <CardDescription>
-          Customers who returned at least one parcel. Their new orders are scored higher automatically.
-        </CardDescription>
-      </CardHeader>
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title="Repeat refusers"
+        description="Customers who returned at least one parcel. Their new orders are scored higher automatically."
+      />
+      <Card>
       <CardContent>
         {rows.length === 0 ? (
           <p className="py-6 text-center text-sm text-muted-foreground">No returned orders yet.</p>
@@ -49,6 +49,7 @@ export default async function CustomersPage() {
           </Table>
         )}
       </CardContent>
-    </Card>
+      </Card>
+    </div>
   );
 }

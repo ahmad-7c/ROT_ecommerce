@@ -1,42 +1,39 @@
+import { LogOut } from 'lucide-react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { Brand } from '@/components/brand';
 import { requireSession } from '@/lib/auth/session';
 import { getStore } from '@/lib/db/repo/stores';
 import { logoutAction } from '../(auth)/actions';
-
-const NAV = [
-  { href: '/dashboard', label: 'Orders' },
-  { href: '/dashboard/import', label: 'Import' },
-  { href: '/dashboard/customers', label: 'Customers' },
-  { href: '/dashboard/settings', label: 'Settings' },
-];
+import { BottomNav, SideNav } from './nav';
 
 export default async function DashboardLayout({ children }: LayoutProps<'/dashboard'>) {
   const { storeId } = await requireSession();
   const store = await getStore(storeId);
   return (
-    <div className="flex min-h-full flex-1 flex-col">
-      <header className="border-b">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <Link href="/dashboard" className="font-semibold">
-            RTO Guard
-          </Link>
-          <span className="text-sm text-muted-foreground">{store?.name}</span>
-          <nav className="flex flex-1 flex-wrap gap-4 text-sm">
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="hover:underline">
-                {n.label}
-              </Link>
-            ))}
-          </nav>
+    <div className="flex min-h-dvh flex-1 flex-col lg:grid lg:grid-cols-[15rem_1fr]">
+      <aside className="sticky top-0 z-20 flex items-center gap-3 bg-sidebar px-4 py-3 text-sidebar-foreground lg:h-dvh lg:flex-col lg:items-stretch lg:gap-6 lg:p-4">
+        <Link href="/dashboard" aria-label="RTO Guard home">
+          <Brand />
+        </Link>
+        <div className="hidden lg:block">
+          <SideNav />
+        </div>
+        <div className="ml-auto flex min-w-0 items-center gap-3 lg:mt-auto lg:ml-0 lg:border-t lg:border-sidebar-border lg:pt-4">
+          <span className="min-w-0 flex-1 truncate text-sm text-sidebar-foreground/80">{store?.name}</span>
           <form action={logoutAction}>
-            <Button type="submit" variant="ghost" size="sm">
-              Log out
-            </Button>
+            <button
+              type="submit"
+              aria-label="Log out"
+              title="Log out"
+              className="grid size-9 place-items-center rounded-lg text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+            >
+              <LogOut className="size-4.5" aria-hidden />
+            </button>
           </form>
         </div>
-      </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
+      </aside>
+      <main className="mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 pt-6 pb-24 lg:px-8 lg:pb-10">{children}</main>
+      <BottomNav />
     </div>
   );
 }

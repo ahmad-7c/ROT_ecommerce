@@ -50,7 +50,7 @@ export default async function ConfirmPage({ params, searchParams }: PageProps<'/
   const o = v.order;
 
   const summary = (
-    <section className="rounded-xl border p-4" aria-label="Order details">
+    <section className="rounded-xl border bg-card p-4" aria-label="Order details">
       <p className="text-sm text-muted-foreground">{o.storeName}</p>
       <h1 className="text-xl font-semibold">Order {o.externalOrderId}</h1>
       <dl className="mt-3 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5 text-sm">
@@ -113,14 +113,14 @@ export default async function ConfirmPage({ params, searchParams }: PageProps<'/
           maxLength={NOTE_MAX}
           rows={2}
           placeholder="e.g. near the green gate, 2nd floor"
-          className="rounded-lg border bg-background p-2 text-base"
+          className="rounded-lg border bg-card p-2 text-base"
         />
-        <button type="submit" className="h-12 rounded-lg bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700">
+        <button type="submit" className="h-12 rounded-lg bg-primary text-base font-semibold text-white hover:bg-primary/90">
           Confirm order / Order confirm karein
         </button>
       </form>
 
-      <details className="rounded-xl border p-3">
+      <details className="rounded-xl border bg-card p-3">
         <summary className="cursor-pointer text-sm font-medium">Cancel order / Order cancel karein</summary>
         <form action={cancel} className="mt-3 flex flex-col gap-2">
           <fieldset className="flex flex-col gap-1.5 text-sm">

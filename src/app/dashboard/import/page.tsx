@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { PageHeader } from '@/components/page-header';
+import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { requireSession } from '@/lib/auth/session';
 import { listImportBatches } from '@/lib/db/repo/imports';
@@ -13,9 +15,14 @@ export default async function ImportPage() {
   const batches = await listImportBatches(storeId, 10);
   return (
     <div className="flex max-w-2xl flex-col gap-6">
+      <PageHeader title="Import orders">
+        <Link href="/dashboard/orders/new" className={buttonVariants({ variant: 'outline' })}>
+          Add one by hand
+        </Link>
+      </PageHeader>
       <Card>
         <CardHeader>
-          <CardTitle>Import orders from CSV</CardTitle>
+          <CardTitle>Upload a CSV</CardTitle>
           <CardDescription>
             Upload a Shopify orders export (non-COD orders are skipped automatically) or the RTO Guard template. Up to
             5 MB and 2,000 orders per file. Re-uploading is safe: existing order numbers are never overwritten.

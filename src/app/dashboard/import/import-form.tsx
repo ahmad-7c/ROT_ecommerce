@@ -13,7 +13,7 @@ export function ImportForm() {
         accept=".csv,text/csv"
         required
         aria-label="CSV file"
-        className="text-sm file:mr-3 file:rounded-md file:border file:bg-muted file:px-3 file:py-1.5"
+        className="w-full rounded-xl border border-dashed border-input bg-muted/50 p-5 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-secondary file:px-4 file:py-2 file:font-medium file:text-secondary-foreground"
       />
       {state?.error && (
         <p role="alert" className="text-sm text-destructive">

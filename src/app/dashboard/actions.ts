@@ -9,13 +9,16 @@ import { z } from 'zod';
 import { requireSession } from '@/lib/auth/session';
 import { sellerLink } from '@/lib/confirm/service';
 import { importOrders } from '@/lib/db/repo/imports';
-import { markDelivered, markReturned, markShipped, sellerCancel, sellerConfirm } from '@/lib/db/repo/orders';
+import { findOrderId, fixPhone, markDelivered, markReturned, markShipped, sellerCancel, sellerConfirm } from '@/lib/db/repo/orders';
 import { updateStoreSettings } from '@/lib/db/repo/stores';
 import { parseImportCsv } from '@/lib/domain/csv/import';
 import { MAX_FILE_BYTES } from '@/lib/domain/csv/types';
+import { buildManualOrder, MANUAL_BATCH, type ManualField } from '@/lib/domain/manual-order';
+import { normalizePkMobile } from '@/lib/domain/phone';
 import { messageTemplateSchema } from '@/lib/domain/template-schema';
 import { logError } from '@/lib/logger';
 import { requestLogger } from '@/lib/request-log';
+import { newLinkNonce } from '@/lib/security/random';
 import { hitRateLimit, RATE_LIMITS } from '@/lib/security/rate-limit';
 
 const uuid = z.uuid();
@@ -33,7 +36,7 @@ const LINK_ERRORS = {
 } as const;
 
 export async function linkAction(orderId: unknown, mode: unknown): Promise<LinkActionResult> {
-  const input = z.object({ orderId: uuid, mode: z.enum(['issue', 'regenerate']) }).safeParse({ orderId, mode });
+  const input = z.object({ orderId: uuid, mode: z.enum(['issue', 'regenerate', 'remind']) }).safeParse({ orderId, mode });
   if (!input.success) return { ok: false, message: 'Invalid request.' };
   const s = await requireSession();
   const { log } = await requestLogger();
@@ -62,6 +65,56 @@ export async function sellerCancelAction(form: FormData): Promise<void> {
   const s = await requireSession();
   const res = await sellerCancel(s.storeId, input.data.orderId, { userId: s.userId, now: new Date() });
   backToOrder(input.data.orderId, res.ok ? 'cancelled' : res.error === 'NOT_FOUND' ? null : 'invalid_state');
+}
+
+/** Queue buttons: the seller called the customer and records the answer without leaving the queue. */
+export async function queueDecisionAction(orderId: unknown, decision: unknown): Promise<{ ok: boolean; message?: string }> {
+  const input = z.object({ orderId: uuid, decision: z.enum(['confirm', 'cancel']) }).safeParse({ orderId, decision });
+  if (!input.success) return { ok: false, message: 'Invalid request.' };
+  const s = await requireSession();
+  const run = input.data.decision === 'confirm' ? sellerConfirm : sellerCancel;
+  const res = await run(s.storeId, input.data.orderId, { userId: s.userId, now: new Date() });
+  revalidatePath('/dashboard');
+  return res.ok ? { ok: true } : { ok: false, message: 'This order was already decided.' };
+}
+
+export async function fixPhoneAction(form: FormData): Promise<void> {
+  const input = z.object({ orderId: uuid, phone: z.string().trim().max(40) }).safeParse({ orderId: form.get('orderId'), phone: form.get('phone') });
+  if (!input.success) redirect('/dashboard');
+  const s = await requireSession();
+  const phone = normalizePkMobile(input.data.phone);
+  if (!('e164' in phone)) backToOrder(input.data.orderId, 'bad_phone');
+  const res = await fixPhone(s.storeId, input.data.orderId, { phoneRaw: input.data.phone, phoneE164: phone.e164, now: new Date() });
+  backToOrder(input.data.orderId, res.ok ? 'phone_fixed' : res.error === 'NOT_FOUND' ? null : 'invalid_state');
+}
+
+// ───────────────────────── add one order by hand ─────────────────────────
+
+export type AddOrderState = { errors: Partial<Record<ManualField | 'form', string>>; values: Record<string, string> } | undefined;
+
+const addOrderForm = z.object({
+  externalOrderId: z.string().max(200),
+  customerName: z.string().max(500),
+  phone: z.string().max(100),
+  address: z.string().max(2000),
+  city: z.string().max(200),
+  codAmount: z.string().max(50),
+  itemsSummary: z.string().max(2000),
+});
+
+export async function addOrderAction(_prev: AddOrderState, form: FormData): Promise<AddOrderState> {
+  const s = await requireSession();
+  const input = addOrderForm.safeParse(Object.fromEntries(form));
+  if (!input.success) return { errors: { form: 'Check the form and try again.' }, values: {} };
+  const v = input.data;
+  const externalOrderId = v.externalOrderId.trim() || `M-${newLinkNonce().replace(/[^A-Za-z0-9]/g, '').slice(0, 6).toUpperCase()}`;
+  const built = buildManualOrder({ ...v, externalOrderId });
+  if (!built.ok) return { errors: built.errors, values: v };
+  const res = await importOrders(s.storeId, { userId: s.userId, filename: MANUAL_BATCH, parsed: built.data, now: new Date() });
+  if (res.imported === 0) return { errors: { externalOrderId: 'This order number already exists' }, values: v };
+  revalidatePath('/dashboard');
+  const id = await findOrderId(s.storeId, externalOrderId);
+  redirect(id ? `/dashboard/orders/${id}?notice=added` : '/dashboard');
 }
 
 function backToOrder(orderId: string, notice: string | null): never {
