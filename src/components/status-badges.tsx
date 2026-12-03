@@ -16,7 +16,7 @@ export function RiskBadge({ level, score }: { level: 'low' | 'medium' | 'high'; 
 }
 
 const CONF_CLASS: Record<ConfirmationView, string> = {
-  unsent: 'bg-muted text-muted-foreground',
+  unsent: 'bg-secondary text-secondary-foreground',
   sent: 'bg-sky-100 text-sky-900 dark:bg-sky-900/40 dark:text-sky-200',
   expired: 'bg-orange-100 text-orange-900 dark:bg-orange-900/40 dark:text-orange-200',
   confirmed: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200',

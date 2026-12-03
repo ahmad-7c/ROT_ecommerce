@@ -57,7 +57,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<'/da
         <Link href="/dashboard" className="text-sm text-muted-foreground hover:underline">
           ← Orders
         </Link>
-        <h1 className="text-2xl font-semibold">Order {order.externalOrderId}</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Order {order.externalOrderId}</h1>
         <RiskBadge level={order.riskLevel} score={order.riskScore} />
         <ConfirmationBadge view={view} />
         <FulfillmentBadge status={order.fulfillmentStatus} />

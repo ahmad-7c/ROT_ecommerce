@@ -30,7 +30,7 @@ export default async function QueuePage({ searchParams }: PageProps<'/dashboard/
             : `Customers who have not answered ${FOLLOW_UP_AFTER_HOURS} hours after your last message. Sends a short reminder.`
         }
       />
-      <nav aria-label="Queues" className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
+      <nav aria-label="Queues" className="grid grid-cols-2 gap-1 rounded-xl bg-secondary p-1">
         {tabs.map((t) => (
           <Link
             key={t.kind}

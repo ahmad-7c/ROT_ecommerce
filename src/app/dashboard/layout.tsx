@@ -12,7 +12,7 @@ export default async function DashboardLayout({ children }: LayoutProps<'/dashbo
   const { storeId } = await requireSession();
   const store = await getStore(storeId);
   return (
-    <div className={`${display.variable} flex min-h-dvh flex-1 flex-col lg:grid lg:grid-cols-[15rem_1fr]`}>
+    <div className={`${display.variable} font-display flex min-h-dvh flex-1 flex-col lg:grid lg:grid-cols-[15rem_1fr]`}>
       <aside className="sticky top-0 z-20 flex items-center gap-3 bg-sidebar px-4 py-3 text-sidebar-foreground lg:h-dvh lg:flex-col lg:items-stretch lg:gap-6 lg:p-4">
         <Link href="/dashboard" aria-label="RTO Guard home">
           <Brand />

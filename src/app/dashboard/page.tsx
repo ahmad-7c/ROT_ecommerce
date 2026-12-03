@@ -79,14 +79,14 @@ export default async function OrdersPage({ searchParams }: PageProps<'/dashboard
       {overview.total > 0 && (
         <>
           {overview.toSend > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-sidebar p-5 text-sidebar-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-tape p-5 text-tape-foreground">
               <div>
-                <p className="text-lg font-semibold text-white">
+                <p className="text-lg font-semibold">
                   {overview.toSend} order{overview.toSend === 1 ? '' : 's'} to confirm
                 </p>
-                <p className="text-sm text-sidebar-foreground/80">Go one by one, riskiest first.</p>
+                <p className="text-sm">Go one by one, riskiest first.</p>
               </div>
-              <Link href="/dashboard/queue" className={buttonVariants({ size: 'lg', className: 'bg-tape text-tape-foreground hover:bg-tape/85' })}>
+              <Link href="/dashboard/queue" className={buttonVariants({ size: 'lg' })}>
                 <Send aria-hidden /> Start sending
               </Link>
             </div>
@@ -99,7 +99,7 @@ export default async function OrdersPage({ searchParams }: PageProps<'/dashboard
             <Metric title="Shipping saved" value={formatRupees(m.estimatedSavedPaisa)} hint="Estimate: cancelled before shipping × cost both ways" />
           </section>
 
-          <nav aria-label="Quick filters" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
+          <nav aria-label="Quick filters" className="-mx-4 flex gap-6 overflow-x-auto border-b px-4 lg:mx-0 lg:px-0">
             <Tab href="/dashboard" active={qs.size === 0} label="All" n={overview.total} />
             <Tab href="/dashboard?confirmation=unsent&fulfillment=pending" active={isTab('unsent')} label="Not sent" n={overview.toSend + overview.invalidPhone} />
             <Tab href="/dashboard?confirmation=sent&fulfillment=pending" active={isTab('sent')} label="Waiting for customer" n={overview.awaiting} />
@@ -256,7 +256,7 @@ function Metric({ title, value, hint }: { title: string; value: string; hint: st
   return (
     <div className="bg-card p-4">
       <p className="text-sm text-muted-foreground">{title}</p>
-      <p className="mt-1 text-xl font-semibold tabular-nums sm:text-2xl">{value}</p>
+      <p className="mt-1 text-2xl font-bold tracking-tight tabular-nums sm:text-3xl">{value}</p>
       <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
     </div>
   );
@@ -267,7 +267,7 @@ function Tab({ href, active, label, n }: { href: string; active: boolean; label:
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className="flex shrink-0 items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm font-medium hover:bg-accent aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground"
+      className="flex shrink-0 items-center gap-2 border-b-[3px] border-transparent py-3 text-sm font-medium text-muted-foreground hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground"
     >
       {label} <span className="tabular-nums">{n}</span>
     </Link>
