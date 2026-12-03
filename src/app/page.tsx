@@ -1,21 +1,26 @@
-import { ArrowRight, ChartColumn, FileSpreadsheet, MessageCircle, ShieldAlert, Truck, UserX } from 'lucide-react';
+import { ArrowRight, ChartColumn, MapPin, MessageCircle, ShieldAlert, ShieldCheck, Truck, UserX } from 'lucide-react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Brand } from '@/components/brand';
+import { ContactCards } from '@/components/contact-cards';
+import { CostCompare, OrderJourney, StatusBoard } from '@/components/order-journey';
+import { SiteFooter } from '@/components/site-shell';
 import { buttonVariants } from '@/components/ui/button';
 import { getSession } from '@/lib/auth/session';
-
-const STEPS = [
-  { icon: FileSpreadsheet, title: 'Add your orders', text: 'Upload a Shopify export, use our CSV template, or type in an order from Instagram or WhatsApp.' },
-  { icon: MessageCircle, title: 'Send one WhatsApp message', text: 'The message is already written. Your customer taps Confirm or Cancel. No app, no login.' },
-  { icon: Truck, title: 'Ship what is confirmed', text: 'Export confirmed orders, with landmarks your customers added, and book them with your courier.' },
-];
 
 const FEATURES = [
   { icon: ShieldAlert, title: 'Risk with reasons', text: 'Every order is scored and tells you why: short address, repeat order, past returns.' },
   { icon: MessageCircle, title: 'Reminders that stay polite', text: 'See who has not answered after 12 hours and send a ready-made follow-up.' },
   { icon: UserX, title: 'A memory for refusers', text: 'Customers who sent parcels back are flagged the next time they order from you.' },
   { icon: ChartColumn, title: 'See where returns happen', text: 'Compare cities, cancel reasons, and confirmed against unconfirmed parcels.' },
+  { icon: MapPin, title: 'Better addresses', text: 'Customers check their address and can add a landmark before the parcel leaves.' },
+  { icon: Truck, title: 'A clean list for your courier', text: 'Download confirmed orders in one file instead of searching through chats.' },
+];
+
+const PROMISES = [
+  'We never use your brand’s or your customers’ data for any wrong purpose. We never sell it.',
+  'We have no access to your store admin, passwords, bank, stock or other internal details.',
+  'We only hold the orders you upload or type in, and other stores cannot see them.',
 ];
 
 export default async function Home() {
@@ -49,37 +54,72 @@ export default async function Home() {
         </section>
       </div>
 
-      <main className="mx-auto w-full max-w-6xl px-4 py-16 lg:px-8">
-        <h2 className="text-2xl font-semibold tracking-tight">How it works</h2>
-        <ol className="mt-8 grid gap-8 md:grid-cols-3">
-          {STEPS.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="border-t-2 border-primary pt-5">
-              <div className="flex items-center gap-2 text-primary">
-                <Icon className="size-5" aria-hidden />
-                <span className="text-sm font-medium">Step {i + 1}</span>
-              </div>
-              <h3 className="mt-3 text-lg font-semibold">{title}</h3>
-              <p className="mt-1 text-muted-foreground">{text}</p>
-            </li>
-          ))}
-        </ol>
+      <main>
+        <section id="how" className="mx-auto max-w-6xl px-4 py-16 lg:px-8">
+          <h2 className="text-2xl font-semibold tracking-tight">How it works: follow one order</h2>
+          <OrderJourney />
+        </section>
 
-        <h2 className="mt-20 text-2xl font-semibold tracking-tight">Built for the problem, not just the order list</h2>
-        <ul className="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-2">
-          {FEATURES.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex gap-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground">
-                <Icon className="size-5" aria-hidden />
-              </span>
-              <div>
-                <h3 className="font-semibold">{title}</h3>
-                <p className="mt-1 text-muted-foreground">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <section className="bg-sidebar text-sidebar-foreground">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-[1fr_1.5fr] lg:px-8">
+            <div>
+              <h2 className="text-3xl leading-tight font-semibold tracking-tight text-balance text-white">
+                Every order is recorded. Its current status is always on your dashboard.
+              </h2>
+              <p className="mt-4 text-sidebar-foreground/80">
+                No more worrying about which order is where. Open the dashboard any time to see who confirmed, who cancelled, who has not
+                answered, and what has shipped.
+              </p>
+              <p className="mt-3 text-sidebar-foreground/80">
+                Customer answers appear by themselves. You mark orders shipped, delivered or returned, and each order keeps its full history.
+              </p>
+            </div>
+            <StatusBoard />
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-4 py-16 lg:px-8">
+          <h2 className="text-2xl font-semibold tracking-tight">How it helps your brand</h2>
+          <CostCompare />
+          <ul className="mt-12 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+            {FEATURES.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <div>
+                  <h3 className="font-semibold">{title}</h3>
+                  <p className="mt-1 text-muted-foreground">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="bg-accent text-accent-foreground">
+          <div className="mx-auto max-w-6xl px-4 py-14 lg:px-8">
+            <h2 className="text-2xl font-semibold tracking-tight">Your data stays yours. That is our guarantee.</h2>
+            <ul className="mt-6 grid gap-6 md:grid-cols-3">
+              {PROMISES.map((p) => (
+                <li key={p} className="flex gap-3">
+                  <ShieldCheck className="mt-0.5 size-5 shrink-0" aria-hidden />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <Link href="/privacy" className="mt-6 inline-block font-medium underline underline-offset-4">
+              Read the privacy policy
+            </Link>
+          </div>
+        </section>
+
+        <section id="contact" className="mx-auto max-w-6xl px-4 py-16 lg:px-8">
+          <h2 className="text-2xl font-semibold tracking-tight">Contact us</h2>
+          <p className="mt-2 text-muted-foreground">Ask a question, report a problem, or tell us what to build next.</p>
+          <ContactCards />
+        </section>
       </main>
-      <footer className="border-t px-4 py-6 text-center text-sm text-muted-foreground">RTO Guard · COD confirmation for Pakistani sellers</footer>
+      <SiteFooter />
     </div>
   );
 }

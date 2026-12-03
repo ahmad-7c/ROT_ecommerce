@@ -1,6 +1,7 @@
 import { LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { Brand } from '@/components/brand';
+import { HelpLinks } from '@/components/site-shell';
 import { requireSession } from '@/lib/auth/session';
 import { getStore } from '@/lib/db/repo/stores';
 import { logoutAction } from '../(auth)/actions';
@@ -32,7 +33,12 @@ export default async function DashboardLayout({ children }: LayoutProps<'/dashbo
           </form>
         </div>
       </aside>
-      <main className="mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 pt-6 pb-24 lg:px-8 lg:pb-10">{children}</main>
+      <main className="mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 pt-6 pb-24 lg:px-8 lg:pb-10">
+        {children}
+        <footer className="mt-12 border-t pt-5 text-sm text-muted-foreground">
+          <HelpLinks />
+        </footer>
+      </main>
       <BottomNav />
     </div>
   );
