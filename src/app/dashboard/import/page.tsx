@@ -7,6 +7,7 @@ import { requireSession } from '@/lib/auth/session';
 import { listImportBatches } from '@/lib/db/repo/imports';
 import { formatPkt } from '@/lib/ui/format';
 import { ImportForm } from './import-form';
+import { ImportGuide } from './import-guide';
 
 export const metadata: Metadata = { title: 'Import' };
 
@@ -14,27 +15,26 @@ export default async function ImportPage() {
   const { storeId } = await requireSession();
   const batches = await listImportBatches(storeId, 10);
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="flex max-w-3xl flex-col gap-6">
       <PageHeader title="Import orders">
         <Link href="/dashboard/orders/new" className={buttonVariants({ variant: 'outline' })}>
           Add one by hand
         </Link>
       </PageHeader>
+      {/* First-time sellers read the steps first; returning sellers get the upload box first. */}
+      {batches.length === 0 && <ImportGuide />}
       <Card>
         <CardHeader>
-          <CardTitle>Upload a CSV</CardTitle>
+          <CardTitle>Upload your order file</CardTitle>
           <CardDescription>
-            Upload a Shopify orders export (non-COD orders are skipped automatically) or the RTO Guard template. Up to
-            5 MB and 2,000 orders per file. Re-uploading is safe: existing order numbers are never overwritten.
+            CSV file, up to 5 MB and 2,000 orders. Uploading the same file twice is safe: orders you already have are never changed.
           </CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4">
+        <CardContent>
           <ImportForm />
-          <a href="/dashboard/import/template" className="text-sm underline" download>
-            Download template (rto-guard-template.csv)
-          </a>
         </CardContent>
       </Card>
+      {batches.length > 0 && <ImportGuide />}
 
       {batches.length > 0 && (
         <Card>

@@ -9,7 +9,7 @@ import type { StoreOverview } from '@/lib/db/repo/overview';
  */
 export function Onboarding({ o }: { o: StoreOverview }) {
   const steps = [
-    { done: o.total > 0, title: 'Add your first orders', text: 'Upload a CSV or type one in. Tip: add a test order with your own number to see what customers see.', href: '', cta: '' },
+    { done: o.total > 0, title: 'Add your first orders', text: 'Get the order file from where you sell and upload it (we show you how), or type one in. Tip: add a test order with your own number to see what customers see.', href: '', cta: '' },
     { done: o.everSent > 0, title: 'Send a confirmation', text: 'The WhatsApp message is already written. You press send.', href: '/dashboard/queue', cta: 'Open send queue' },
     { done: o.customerReplies > 0, title: 'Get a customer reply', text: 'Confirm or Cancel shows up here by itself. Open your test link on a phone to try it.', href: '/dashboard?confirmation=sent&fulfillment=pending', cta: 'See waiting orders' },
     { done: o.everShipped > 0, title: 'Ship what is confirmed', text: 'Export confirmed orders for your courier, then mark them shipped.', href: '/dashboard?confirmation=confirmed&fulfillment=pending', cta: 'See confirmed orders' },
@@ -51,7 +51,7 @@ export function Onboarding({ o }: { o: StoreOverview }) {
                     {i === 0 ? (
                       <>
                         <Link href="/dashboard/import" className={buttonVariants()}>
-                          <Upload aria-hidden /> Upload a CSV
+                          <Upload aria-hidden /> Upload order file
                         </Link>
                         <Link href="/dashboard/orders/new" className={buttonVariants({ variant: 'outline' })}>
                           <PencilLine aria-hidden /> Add one by hand
