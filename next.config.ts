@@ -37,6 +37,9 @@ const nextConfig: NextConfig = {
   experimental: {
     // CSV imports are up to 5 MB (SPEC §9.2) plus multipart overhead.
     serverActions: { bodySizeLimit: '6mb' },
+    // Builds with a reused cache shipped old theme colours (seen locally and on Vercel) after
+    // globals.css changed. A full build takes about 30 s, so skip the cache.
+    turbopackFileSystemCacheForBuild: false,
   },
   serverExternalPackages: ['@node-rs/argon2', 'pino'],
   turbopack: {
