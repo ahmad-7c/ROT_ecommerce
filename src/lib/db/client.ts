@@ -2,7 +2,10 @@ import 'server-only';
 import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 import { env } from '../env';
+import { installSafeDbErrors } from './safe-errors';
 import * as schema from './schema';
+
+installSafeDbErrors();
 
 export type Db = PostgresJsDatabase<typeof schema>;
 export type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
