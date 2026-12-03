@@ -9,11 +9,12 @@
   --color-foreground: var(--foreground);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-heading: var(--font-sans);
+  --font-heading: inherit;
   --font-display: var(--font-archivo, var(--font-sans)), ui-sans-serif, system-ui, sans-serif;
   --color-tape: var(--tape);
   --color-tape-foreground: var(--tape-foreground);
   --color-loss: var(--loss);
+  --color-confirm: var(--confirm);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -46,49 +47,50 @@
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
-  /* Courier palette: packing-tape yellow for calls to action, red for money
-     lost, green for confirmed. */
-  --tape: oklch(0.865 0.172 92);
-  --tape-foreground: oklch(0.21 0.03 165);
-  --loss: oklch(0.52 0.2 27);
-  --background: oklch(0.985 0.002 165);
-  --foreground: oklch(0.21 0.02 165);
+  /* Navy and white carry the product. Yellow marks attention and the main
+     action on navy. Green means confirmed; red means money lost. */
+  --tape: oklch(0.86 0.165 88);
+  --tape-foreground: oklch(0.2 0.05 262);
+  --loss: oklch(0.5 0.19 27);
+  --confirm: oklch(0.48 0.125 155);
+  --background: oklch(0.975 0.004 262);
+  --foreground: oklch(0.2 0.04 262);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.2 0.04 262);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.42 0.095 163);
-  --primary-foreground: oklch(0.99 0.005 160);
-  --secondary: oklch(0.95 0.02 160);
-  --secondary-foreground: oklch(0.32 0.07 163);
-  --muted: oklch(0.955 0.008 155);
-  --muted-foreground: oklch(0.48 0.02 165);
-  --accent: oklch(0.93 0.04 160);
-  --accent-foreground: oklch(0.32 0.07 163);
+  --popover-foreground: oklch(0.2 0.04 262);
+  --primary: oklch(0.3 0.085 262);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.94 0.012 262);
+  --secondary-foreground: oklch(0.27 0.07 262);
+  --muted: oklch(0.965 0.006 262);
+  --muted-foreground: oklch(0.46 0.03 262);
+  --accent: oklch(0.945 0.014 262);
+  --accent-foreground: oklch(0.25 0.07 262);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.905 0.012 155);
-  --input: oklch(0.87 0.015 155);
-  --ring: oklch(0.6 0.1 163);
+  --border: oklch(0.895 0.012 262);
+  --input: oklch(0.8 0.02 262);
+  --ring: oklch(0.55 0.12 262);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.25 0.045 165);
-  --sidebar-foreground: oklch(0.93 0.02 160);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.22 0.065 262);
+  --sidebar-foreground: oklch(0.87 0.02 262);
   --sidebar-primary: oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.34 0.06 165);
-  --sidebar-accent-foreground: oklch(0.99 0.01 160);
-  --sidebar-border: oklch(0.34 0.04 165);
+  --sidebar-accent: oklch(0.31 0.075 262);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.42 0.06 262);
   --sidebar-ring: oklch(0.708 0 0);
 }
 

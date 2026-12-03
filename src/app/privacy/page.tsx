@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'Privacy policy' };
 export default function PrivacyPage() {
   return (
     <SiteShell>
-      <h1 className="font-display text-4xl font-extrabold tracking-tight font-stretch-[88%]">Privacy policy</h1>
+      <h1 className="text-4xl font-bold tracking-tight">Privacy policy</h1>
       <p className="mt-2 text-sm text-muted-foreground">Last updated 3 December 2026</p>
 
       <div className="mt-8 rounded-2xl bg-accent p-5 text-accent-foreground">

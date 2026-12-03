@@ -17,13 +17,13 @@ export function LossCalculator() {
   const [v, setV] = useState<ReturnCostInput>({ ordersPerMonth: 200, returnsPer100: 20, deliveryRs: 250, adsAndPackingRs: 300 });
   const r = returnCost(v);
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-      <div className="space-y-7">
+    <div className="grid overflow-hidden rounded-lg border bg-card lg:grid-cols-[1.2fr_1fr]">
+      <div className="space-y-6 p-6 sm:p-10">
         {FIELDS.map((f) => (
           <div key={f.key}>
             <div className="flex items-baseline justify-between gap-4">
               <label htmlFor={id + f.key}>{f.label}</label>
-              <output htmlFor={id + f.key} className="font-display text-xl font-bold tabular-nums">
+              <output htmlFor={id + f.key} className="text-xl font-bold tabular-nums">
                 {f.unit(v[f.key])}
               </output>
             </div>
@@ -36,22 +36,22 @@ export function LossCalculator() {
               value={v[f.key]}
               aria-valuetext={f.unit(v[f.key])}
               onChange={(e) => setV({ ...v, [f.key]: Number(e.target.value) })}
-              className="mt-2 h-8 w-full cursor-pointer accent-tape"
+              className="mt-2 h-8 w-full cursor-pointer accent-primary"
             />
           </div>
         ))}
       </div>
-      <div className="self-start rounded-lg bg-white p-6 text-foreground sm:p-8">
+      <div className="flex flex-col justify-center bg-sidebar p-6 text-sidebar-foreground sm:p-10">
         <p>Gone every month</p>
-        <p className="font-display text-5xl font-extrabold font-stretch-[80%] text-loss tabular-nums sm:text-6xl" data-testid="month-loss">
+        <p className="mt-1 text-5xl font-bold tracking-tight text-white tabular-nums sm:text-6xl" data-testid="month-loss">
           Rs {rs(r.monthRs)}
         </p>
-        <p className="mt-3 text-muted-foreground">
-          {rs(r.parcels)} parcels came back, at Rs {rs(r.perParcelRs)} each. In a year that is{' '}
-          <strong className="text-foreground">Rs {rs(r.yearRs)}</strong>.
+        <p className="mt-4">
+          {rs(r.parcels)} parcels came back, at Rs&nbsp;{rs(r.perParcelRs)} each. In a year that is{' '}
+          <strong className="text-white">Rs&nbsp;{rs(r.yearRs)}</strong>.
         </p>
-        <p className="mt-5 border-t border-dashed pt-5 font-medium text-primary">
-          Every 10 returns you stop keeps Rs {rs(r.perParcelRs * 10)} in your pocket.
+        <p className="mt-6 border-t border-sidebar-border pt-6 text-lg font-semibold text-tape">
+          Every 10 returns you stop keeps Rs&nbsp;{rs(r.perParcelRs * 10)} in your pocket.
         </p>
       </div>
     </div>

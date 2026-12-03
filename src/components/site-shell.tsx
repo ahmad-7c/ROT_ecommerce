@@ -5,10 +5,10 @@ import { display } from '@/lib/ui/fonts';
 /** Header and footer shared by the public text pages (privacy, contact). */
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${display.variable} flex flex-1 flex-col`}>
+    <div className={`${display.variable} flex flex-1 flex-col bg-card font-display`}>
       <header className="bg-sidebar text-sidebar-foreground">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 lg:px-8">
-          <Link href="/" aria-label="RTO Guard home">
+          <Link href="/" aria-label="RTO Guard home" className="text-white">
             <Brand />
           </Link>
           <Link href="/dashboard" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-sidebar-accent">
