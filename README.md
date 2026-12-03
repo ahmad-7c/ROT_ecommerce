@@ -4,15 +4,17 @@
 
 Cash on Delivery is the default in Pakistani e-commerce, and a large share of COD parcels come back (RTO: return to origin) — fake orders, changed minds, bad addresses. The seller pays shipping both ways and earns nothing. RTO Guard lets a seller:
 
-1. **Import** orders from a Shopify export or a simple CSV template.
+1. **Import** orders from a Shopify export or a simple CSV template, or **add one by hand** (Instagram, WhatsApp and phone orders).
 2. See each order **scored for return risk**, with plain-language reasons.
-3. Send each customer a **one-tap WhatsApp confirmation link** (`wa.me`, pre-filled; the seller presses send).
+3. Send each customer a **one-tap WhatsApp confirmation link** (`wa.me`, pre-filled; the seller presses send), working through a **send queue** one order at a time, riskiest first, with **follow-up reminders** after 12 hours of silence.
 4. Get the customer's **Confirm / Cancel** (plus an optional landmark) back in the dashboard automatically.
 5. Mark orders **shipped / delivered / returned**, building a **repeat-refuser list** that feeds future scores.
 6. **Export confirmed orders** to book with the courier.
-7. Track **confirmation rate, Rs at risk, RTO rate and estimated savings**.
+7. Track **confirmation rate, Rs at risk, RTO rate and estimated savings**, plus **insights**: return rate by city, risk level and confirmation, and cancel reasons.
 
 > 📸 _Screenshots / demo GIF: placeholder — run `pnpm db:seed` and log in as `demo@rtoguard.local`._
+
+The send queue, follow-up reminders, manual orders, insights, phone fixing and guided onboarding were added after v1 and go beyond SPEC.md. They need no schema change and no new dependency.
 
 Full specification: [SPEC.md](SPEC.md) · Decisions: [docs/adr](docs/adr)
 
@@ -107,7 +109,7 @@ pnpm lint && pnpm typecheck
 pnpm test:unit                  # domain unit tests
 pnpm test:unit:coverage         # enforces >= 90% line coverage on src/lib/domain (currently 100%)
 pnpm test:int                   # integration tests against the real test Postgres (.env.test)
-pnpm test:e2e                   # Playwright: happy path + seller flows (starts/reuses `pnpm dev`)
+pnpm test:e2e                   # Playwright: happy path, seller flows, seller tools at phone size (starts/reuses `pnpm dev`)
 PW_CHANNEL=msedge pnpm test:e2e # use the installed Edge instead of downloading Chromium
 ```
 
@@ -146,7 +148,8 @@ CI (`.github/workflows/ci.yml`): install → lint → typecheck → unit (+cover
 - **`link_first_viewed_at`** is unreliable: WhatsApp's link preview fetches the URL.
 - **Platform access logs** (e.g. Vercel) record request paths, which include confirmation tokens. Tokens expire (default 72 h) and are revocable.
 - **One user per store**; no roles.
-- **Phone numbers can't be edited** in the UI; orders with invalid phones must be handled by calling.
+- **Only invalid phone numbers can be edited**, and only before anything is sent. Valid numbers are fixed because they identify the customer's history.
+- **Follow-ups are not automatic:** the seller still presses send in WhatsApp for each reminder.
 
 ### What breaks at 10× / 100×
 

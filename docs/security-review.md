@@ -9,7 +9,7 @@ Reviewed 2026-12-03. ✅ = met, checked in code (and by a test or live response 
 | 10.1 | 32-byte session token, only SHA-256 stored, cookie flags, 30 days, sliding renewal | ✅ `auth/session.ts`. The proxy refreshes the cookie on GET only, so it can't compete with logout |
 | 10.1 | Generic login error, dummy verify for unknown emails | ✅ integration + E2E |
 | 10.1 | Logout deletes the row and clears the cookie | ✅ E2E `seller-flows.spec.ts` |
-| 10.1 | Every dashboard page, action and route checks the session | ✅ all 6 actions, 8 pages/layouts, 2 route handlers |
+| 10.1 | Every dashboard page, action and route checks the session | ✅ all 9 dashboard actions, 10 pages/layouts, 2 route handlers |
 | 10.2 | Repository layer takes `storeId` first and filters by it | ✅ with exceptions: `repo/auth.ts` and `repo/public-link.ts` start from a credential, and internal helpers take the transaction first, then `storeId` |
 | 10.2 | Other store's order → 404; isolation test | ✅ integration. `/api/health` is the only app file that imports the DB client (`select 1`) |
 | 10.3 | Zod on inputs; no `dangerouslySetInnerHTML`; note sanitised, max 200 | ✅ `/c` form fields use pure sanitisers (`domain/text.ts`) instead of Zod |
