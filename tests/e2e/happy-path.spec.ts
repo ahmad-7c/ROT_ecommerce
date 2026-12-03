@@ -44,7 +44,7 @@ test('seller confirms an order end to end via the customer link', async ({ page,
   await expect(cpage.getByRole('heading', { name: 'Order #1001' })).toBeVisible();
   await expect(cpage.getByText('Rs 2,499')).toBeVisible();
   await expect(cpage.getByText('•••• 4567')).toBeVisible();
-  await cpage.getByLabel(/Landmark/).fill('Near the green gate');
+  await cpage.getByLabel(/landmark/i).fill('Near the green gate');
   await cpage.getByRole('button', { name: /Confirm order/ }).click();
   await expect(cpage.getByTestId('result-confirmed')).toContainText('Order confirmed');
   await customer.close();

@@ -6,18 +6,20 @@
 
 export const DEFAULT_MESSAGE_TEMPLATE = [
   'Assalam o Alaikum {customer_name}! 🙏',
-  '{store_name} se aap ka order {order_id} (Rs {amount}, Cash on Delivery) receive hua hai.',
-  'Please is link par confirm karein taake hum dispatch kar sakein:',
+  'Aap ne {store_name} se order {order_id} (Rs {amount}, Cash on Delivery) kiya hai. Kya aap ko yeh order chahiye?',
+  'Is link par apna address check karein, ghalat ho to sahi likh dein, phir order confirm ya cancel karein:',
   '{link}',
+  'Confirm karne ke baad parcel 1 se 2 working days mein ship hoga.',
   'Shukriya!',
 ].join('\n');
 
 /** Follow-up for customers who haven't answered. Same placeholders; not editable in v1. */
 export const REMINDER_TEMPLATE = [
   'Assalam o Alaikum {customer_name}!',
-  '{store_name} se yaad dehani: aap ka order {order_id} (Rs {amount}) abhi confirm nahi hua.',
-  'Confirm ya cancel karne ke liye sirf ek tap:',
+  '{store_name} se yaad dehani: aap ka order {order_id} (Rs {amount}) abhi confirm nahi hua. Kya aap ko yeh order chahiye?',
+  'Address check karein, phir confirm ya cancel karein:',
   '{link}',
+  'Confirm karne ke baad parcel 1 se 2 working days mein ship hoga.',
   'Shukriya!',
 ].join('\n');
 

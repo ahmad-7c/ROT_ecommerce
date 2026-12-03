@@ -14,7 +14,7 @@ describe('renderTemplate', () => {
   it('fills every placeholder in the default template', () => {
     const out = renderTemplate(DEFAULT_MESSAGE_TEMPLATE, values);
     expect(out).toContain('Assalam o Alaikum Ayesha!');
-    expect(out).toContain('Kapra Co se aap ka order #1042 (Rs 2,499, Cash on Delivery)');
+    expect(out).toContain('Kapra Co se order #1042 (Rs 2,499, Cash on Delivery)');
     expect(out).toContain('https://example.test/c/abc');
     expect(out).not.toMatch(/\{(customer_name|store_name|order_id|amount|link)\}/);
   });

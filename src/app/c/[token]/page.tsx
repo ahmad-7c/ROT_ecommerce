@@ -81,7 +81,7 @@ export default async function ConfirmPage({ params, searchParams }: PageProps<'/
         ) : o.confirmationStatus === 'confirmed' ? (
           <div role="status" className="rounded-xl bg-emerald-50 p-4 text-emerald-950" data-testid="result-confirmed">
             <h2 className="text-lg font-semibold">Order confirmed. Thank you!</h2>
-            <p>Order confirm ho gaya. Shukriya! {o.storeName} will dispatch it soon.</p>
+            <p>Order confirm ho gaya. Shukriya! {o.storeName} will ship it in 1 to 2 working days.</p>
             {o.customerNote && <p className="mt-2 text-sm">Your note: {o.customerNote}</p>}
           </div>
         ) : (
@@ -100,19 +100,24 @@ export default async function ConfirmPage({ params, searchParams }: PageProps<'/
   return (
     <Shell>
       {summary}
-      <p className="text-sm">Please check the address above. If it is correct, confirm your order.</p>
-      <p className="-mt-2 text-sm text-muted-foreground">Address check kar lein. Theek hai to order confirm karein.</p>
+      <p className="text-sm">
+        Do you want this order? Check the address above, then confirm or cancel. After you confirm, your parcel ships in 1 to 2 working days.
+      </p>
+      <p className="-mt-2 text-sm text-muted-foreground">
+        Kya aap ko yeh order chahiye? Upar address check karein, phir confirm ya cancel karein. Confirm karne ke baad parcel 1 se 2 working days
+        mein ship hoga.
+      </p>
 
       <form action={confirm} className="flex flex-col gap-2">
         <label htmlFor="note" className="text-sm font-medium">
-          Landmark / address note (optional) · Qareebi nishani
+          Address wrong? Write the correct address or a landmark (optional) · Address ghalat hai? Sahi address ya qareebi nishani likhein
         </label>
         <textarea
           id="note"
           name="note"
           maxLength={NOTE_MAX}
           rows={2}
-          placeholder="e.g. near the green gate, 2nd floor"
+          placeholder="e.g. House 12, Street 5, near the green gate"
           className="rounded-lg border bg-card p-2 text-base"
         />
         <button type="submit" className="h-12 rounded-lg bg-confirm text-base font-semibold text-white hover:bg-confirm/90">

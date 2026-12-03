@@ -25,7 +25,7 @@ describe('confirmation link flow (SPEC §8)', () => {
   it('issuing a link sets status sent and builds a wa.me URL', async () => {
     const { s, o, link } = await setup();
     expect(link.waUrl).toMatch(/^https:\/\/wa\.me\/923001234567\?text=/);
-    expect(decodeURIComponent(link.waUrl)).toContain('Kapra Co se aap ka order #1 (Rs 2,499');
+    expect(decodeURIComponent(link.waUrl)).toContain('Kapra Co se order #1 (Rs 2,499');
     expect((await orderByExternalId(s.storeId, '#1')).confirmationStatus).toBe('sent');
     expect((await eventsOf(o.id)).map((e) => e.type)).toContain('link_generated');
   });
