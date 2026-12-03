@@ -9,7 +9,7 @@ import 'server-only';
  */
 import { and, asc, count, desc, eq, ilike, inArray, lt, ne, or, sql, type SQL } from 'drizzle-orm';
 import { db, type Tx } from '../client';
-import { orderEvents, orders, type ConfirmationStatus, type Order, type OrderEventType } from '../schema';
+import { customers, orderEvents, orders, type ConfirmationStatus, type Order, type OrderEventType } from '../schema';
 import { scoreOrder } from '../../domain/scoring';
 import { EMPTY_HISTORY, effectiveAt, historyByCustomer, storeMedianCodPaisa } from './scoring-inputs';
 
@@ -88,6 +88,15 @@ export async function getOrder(storeId: string, orderId: string): Promise<Order 
     .where(and(eq(orders.storeId, storeId), eq(orders.id, orderId)))
     .limit(1);
   return row ?? null;
+}
+
+export async function findOrderId(storeId: string, externalOrderId: string): Promise<string | null> {
+  const [row] = await db
+    .select({ id: orders.id })
+    .from(orders)
+    .where(and(eq(orders.storeId, storeId), eq(orders.externalOrderId, externalOrderId)))
+    .limit(1);
+  return row?.id ?? null;
 }
 
 export async function getOrderEvents(storeId: string, orderId: string) {
@@ -242,6 +251,43 @@ export async function sellerCancel(storeId: string, orderId: string, args: Actor
       .returning({ id: orders.id });
     if (!row) return transitionFailure(storeId, orderId);
     await addEvent(tx, storeId, [row.id], 'seller_cancelled', 'seller', args.userId);
+    return { ok: true };
+  });
+}
+
+/**
+ * Replace an invalid phone (phone_e164 is null) on an order nobody has been
+ * messaged about. Orders with a working phone are never edited: their link may
+ * already be in someone's WhatsApp. Links the customer and rescores.
+ */
+export async function fixPhone(
+  storeId: string,
+  orderId: string,
+  args: { phoneRaw: string; phoneE164: string; now: Date },
+): Promise<TransitionResult> {
+  return db.transaction(async (tx) => {
+    const [row] = await tx
+      .update(orders)
+      .set({ phoneRaw: args.phoneRaw, phoneE164: args.phoneE164, updatedAt: args.now })
+      .where(
+        and(
+          eq(orders.id, orderId),
+          eq(orders.storeId, storeId),
+          sql`${orders.phoneE164} is null`,
+          eq(orders.confirmationStatus, 'unsent'),
+          eq(orders.fulfillmentStatus, 'pending'),
+        ),
+      )
+      .returning({ id: orders.id, name: orders.customerName });
+    if (!row) return transitionFailure(storeId, orderId);
+    const [c] = await tx
+      .insert(customers)
+      .values({ storeId, phoneE164: args.phoneE164, lastNameSeen: row.name })
+      .onConflictDoUpdate({ target: [customers.storeId, customers.phoneE164], set: { lastNameSeen: row.name, updatedAt: args.now } })
+      .returning({ id: customers.id });
+    if (!c) throw new Error('customer upsert returned no row');
+    await tx.update(orders).set({ customerId: c.id }).where(and(eq(orders.id, row.id), eq(orders.storeId, storeId)));
+    await rescoreOpenOrders(tx, storeId, [c.id], args.now, { trigger: 'phone_fixed' });
     return { ok: true };
   });
 }

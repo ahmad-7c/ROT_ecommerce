@@ -3,10 +3,11 @@ import 'server-only';
  * CSV import persistence (SPEC §9.3). A fixed number of queries no matter
  * how many rows: no N+1. Existing orders are never overwritten.
  */
-import { and, desc, eq, inArray, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, ne, sql } from 'drizzle-orm';
 import { db, type Tx } from '../client';
 import { customers, importBatches, orderEvents, orders, type NewOrder } from '../schema';
 import type { CandidateOrder, ParsedImport } from '../../domain/csv/types';
+import { MANUAL_BATCH } from '../../domain/manual-order';
 import { scoreOrder } from '../../domain/scoring';
 import { EMPTY_HISTORY, historyByCustomer, openOrdersForPhones, storeMedianCodPaisa, within24h } from './scoring-inputs';
 
@@ -188,7 +189,7 @@ export async function listImportBatches(storeId: string, limit = 20) {
       acceptedCount: importBatches.acceptedCount,
     })
     .from(importBatches)
-    .where(eq(importBatches.storeId, storeId))
+    .where(and(eq(importBatches.storeId, storeId), ne(importBatches.filename, MANUAL_BATCH)))
     .orderBy(desc(importBatches.createdAt))
     .limit(limit);
 }

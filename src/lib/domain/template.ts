@@ -12,6 +12,15 @@ export const DEFAULT_MESSAGE_TEMPLATE = [
   'Shukriya!',
 ].join('\n');
 
+/** Follow-up for customers who haven't answered. Same placeholders; not editable in v1. */
+export const REMINDER_TEMPLATE = [
+  'Assalam o Alaikum {customer_name}!',
+  '{store_name} se yaad dehani: aap ka order {order_id} (Rs {amount}) abhi confirm nahi hua.',
+  'Confirm ya cancel karne ke liye sirf ek tap:',
+  '{link}',
+  'Shukriya!',
+].join('\n');
+
 export const PLACEHOLDERS = ['customer_name', 'store_name', 'order_id', 'amount', 'link'] as const;
 export type TemplateValues = Record<(typeof PLACEHOLDERS)[number], string>;
 

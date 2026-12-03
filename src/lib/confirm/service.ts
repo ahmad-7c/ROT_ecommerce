@@ -11,7 +11,7 @@ import { parseCancelReason, sanitizeNote } from '../domain/text';
 import { issueLink, regenerateLink, type LinkResult } from '../db/repo/orders';
 import { getStore } from '../db/repo/stores';
 import { formatAmount } from '../domain/money';
-import { renderTemplate, waMeUrl } from '../domain/template';
+import { REMINDER_TEMPLATE, renderTemplate, waMeUrl } from '../domain/template';
 import { checkConfirmLink, createConfirmToken, linkExpiry, parseConfirmToken } from '../domain/token';
 import { newLinkNonce } from '../security/random';
 
@@ -94,20 +94,20 @@ export async function sellerLink(
   storeId: string,
   userId: string,
   orderId: string,
-  mode: 'issue' | 'regenerate',
+  mode: 'issue' | 'regenerate' | 'remind',
   now = new Date(),
   log: Logger = logger,
 ): Promise<SellerLinkResult> {
   const store = await getStore(storeId);
   if (!store) return { ok: false, error: 'NOT_FOUND' };
   const args = { userId, newNonce: newLinkNonce(), newExpiry: linkExpiry(now, store.confirmLinkTtlHours), now };
-  const res = mode === 'issue' ? await issueLink(storeId, orderId, args) : await regenerateLink(storeId, orderId, args);
+  const res = mode === 'regenerate' ? await regenerateLink(storeId, orderId, args) : await issueLink(storeId, orderId, args);
   if (!res.ok) return res;
 
   const o = res.order;
   if (!o.linkNonce || !o.linkExpiresAt || !o.phoneE164) throw new Error('issued link missing nonce/expiry/phone');
   const link = confirmUrl(o.id, o.linkNonce);
-  const message = renderTemplate(store.messageTemplate, {
+  const message = renderTemplate(mode === 'remind' ? REMINDER_TEMPLATE : store.messageTemplate, {
     customer_name: o.customerName,
     store_name: store.name,
     order_id: o.externalOrderId,
