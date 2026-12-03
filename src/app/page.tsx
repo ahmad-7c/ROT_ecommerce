@@ -64,8 +64,8 @@ export default async function Home() {
             <a href="#how" className="underline-offset-4 hover:underline">
               How it works
             </a>
-            <a href="#data" className="underline-offset-4 hover:underline">
-              Your data
+            <a href="#policies" className="underline-offset-4 hover:underline">
+              Policies
             </a>
             <a href="#contact" className="underline-offset-4 hover:underline">
               Contact
@@ -158,7 +158,7 @@ export default async function Home() {
           </dl>
         </section>
 
-        <section id="data" className="border-y bg-muted">
+        <section id="policies" className="border-y bg-muted">
           <div className={`${WRAP} ${BAND}`}>
             <h2 className={H2}>Your data stays yours. That is our guarantee.</h2>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">

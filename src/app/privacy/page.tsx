@@ -43,7 +43,7 @@ export default function PrivacyPage() {
               <strong>Orders you upload or type in:</strong> order number, customer name, phone, address, city, items and amount.
             </li>
             <li>
-              <strong>What happens to each order:</strong> risk score, the customer’s answer, landmark or cancel reason, and delivery status.
+              <strong>What happens to each order:</strong> risk score, the customer’s answer, landmark, corrected address or cancel reason, and delivery status.
             </li>
           </ul>
         </section>
