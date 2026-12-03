@@ -18,7 +18,9 @@ The send queue, follow-up reminders, manual orders, insights, phone fixing and g
 
 Public pages: the landing page sells from the seller's own pain (a returned parcel, a loss calculator, the fix) with no invented reviews or results, `/privacy` holds the data policy, and `/contact` covers questions, issues and feature requests (email and WhatsApp links only; nothing is stored). Contact details live in `src/lib/ui/contact.ts`. Keep `/privacy` true whenever storage, logging or hosting changes.
 
-The import page explains where to get the order file for Shopify, Instagram/WhatsApp, Excel/Google Sheets and other websites. Headlines use Archivo, fetched from Google at build time and self-hosted; the customer page does not load it.
+The import page explains where to get the order file for Shopify, Instagram/WhatsApp, Excel/Google Sheets and other websites.
+
+Theme: navy and white carry the product, yellow marks attention and the main action on navy, green means confirmed and red means money lost. The colour tokens are in `src/app/globals.css`. The seller side uses Archivo for headlines and text, fetched from Google at build time and self-hosted; the customer page does not load it.
 
 Full specification: [SPEC.md](SPEC.md) · Decisions: [docs/adr](docs/adr)
 
