@@ -14,7 +14,8 @@ import { updateStoreSettings } from '@/lib/db/repo/stores';
 import { parseImportCsv } from '@/lib/domain/csv/import';
 import { MAX_FILE_BYTES } from '@/lib/domain/csv/types';
 import { messageTemplateSchema } from '@/lib/domain/template-schema';
-import { logError, logger } from '@/lib/logger';
+import { logError } from '@/lib/logger';
+import { requestLogger } from '@/lib/request-log';
 import { hitRateLimit, RATE_LIMITS } from '@/lib/security/rate-limit';
 
 const uuid = z.uuid();
@@ -35,7 +36,8 @@ export async function linkAction(orderId: unknown, mode: unknown): Promise<LinkA
   const input = z.object({ orderId: uuid, mode: z.enum(['issue', 'regenerate']) }).safeParse({ orderId, mode });
   if (!input.success) return { ok: false, message: 'Invalid request.' };
   const s = await requireSession();
-  const res = await sellerLink(s.storeId, s.userId, input.data.orderId, input.data.mode);
+  const { log } = await requestLogger();
+  const res = await sellerLink(s.storeId, s.userId, input.data.orderId, input.data.mode, new Date(), log);
   revalidatePath(`/dashboard/orders/${input.data.orderId}`);
   revalidatePath('/dashboard');
   if (!res.ok) return { ok: false, message: LINK_ERRORS[res.error] };
@@ -86,6 +88,7 @@ export async function fulfillmentAction(form: FormData): Promise<void> {
   });
   if (!input.success) redirect('/dashboard?notice=none_selected');
   const s = await requireSession();
+  const { log, elapsed } = await requestLogger();
   const { kind, ids } = input.data;
   const args = { userId: s.userId, now: new Date() };
   const res =
@@ -94,7 +97,7 @@ export async function fulfillmentAction(form: FormData): Promise<void> {
       : kind === 'delivered'
         ? await markDelivered(s.storeId, ids, args)
         : await markReturned(s.storeId, ids, args);
-  logger.info({ event: `orders.${kind}`, storeId: s.storeId, updated: res.updated.length, skipped: res.skipped }, 'fulfillment');
+  log.info({ event: `orders.${kind}`, storeId: s.storeId, durationMs: elapsed(), updated: res.updated.length, skipped: res.skipped }, 'fulfillment');
   revalidatePath('/dashboard');
 
   const params = new URLSearchParams(input.data.back === 'list' ? input.data.qs : '');
@@ -119,21 +122,27 @@ export async function importAction(_prev: ImportState, form: FormData): Promise<
   const rl = await hitRateLimit(RATE_LIMITS.importStore, s.storeId);
   if (!rl.ok) return { error: 'Import limit reached (10 per hour). Try again later.' };
 
+  const bytes = await file.arrayBuffer();
+  let text: string;
+  try {
+    text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return { error: 'The file is not valid UTF-8 text. Save it as "CSV UTF-8" and retry.' };
+  }
+
+  const { log, elapsed } = await requestLogger();
   let batchId: string;
   try {
-    const text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
     const parsed = parseImportCsv(text, file.size);
     if (!parsed.ok) return { error: parsed.message };
-    const started = Date.now();
     const summary = await importOrders(s.storeId, { userId: s.userId, filename: file.name, parsed: parsed.data, now: new Date() });
-    logger.info(
-      { event: 'import.done', storeId: s.storeId, durationMs: Date.now() - started, imported: summary.imported, rejected: summary.rejected },
+    log.info(
+      { event: 'import.done', storeId: s.storeId, durationMs: elapsed(), imported: summary.imported, rejected: summary.rejected },
       'import',
     );
     batchId = summary.batchId;
   } catch (err) {
-    if (err instanceof TypeError) return { error: 'The file is not valid UTF-8 text. Save it as "CSV UTF-8" and retry.' };
-    const errorId = logError('import.failed', err, { storeId: s.storeId });
+    const errorId = logError('import.failed', err, { storeId: s.storeId, durationMs: elapsed() }, log);
     return { error: `Import failed. Please try again. (error ${errorId})` };
   }
   revalidatePath('/dashboard');

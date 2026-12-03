@@ -3,6 +3,7 @@ import 'server-only';
  * Confirmation-link application logic: glues the pure token module to the DB
  * and env. Used by the seller actions (issue/regenerate) and the public page.
  */
+import type { Logger } from 'pino';
 import { env } from '../env';
 import { logger } from '../logger';
 import { decideAsCustomer, getOrderForLink, recordFirstView, type DecisionResult, type LinkOrder } from '../db/repo/public-link';
@@ -25,20 +26,20 @@ export type VerifiedLink = { ok: true; order: LinkOrder } | { ok: false };
  * constant-time MAC compare → expiry. Callers show ONE generic page for any
  * failure; the specific reason is only logged.
  */
-export async function verifyConfirmToken(token: unknown, now = new Date()): Promise<VerifiedLink> {
+export async function verifyConfirmToken(token: unknown, now = new Date(), log: Logger = logger): Promise<VerifiedLink> {
   const parsed = parseConfirmToken(token);
   if (!parsed.ok) {
-    logger.info({ event: 'confirm_link.invalid', reason: parsed.error }, 'invalid confirm link');
+    log.info({ event: 'confirm_link.invalid', reason: parsed.error }, 'invalid confirm link');
     return { ok: false };
   }
   const order = await getOrderForLink(parsed.orderId);
   if (!order) {
-    logger.info({ event: 'confirm_link.invalid', reason: 'NOT_FOUND' }, 'invalid confirm link');
+    log.info({ event: 'confirm_link.invalid', reason: 'NOT_FOUND' }, 'invalid confirm link');
     return { ok: false };
   }
   const check = checkConfirmLink({ parsedMac: parsed.mac, order, secret: env.CONFIRM_TOKEN_SECRET, now });
   if (!check.ok) {
-    logger.info({ event: 'confirm_link.invalid', reason: check.error, storeId: order.storeId }, 'invalid confirm link');
+    log.info({ event: 'confirm_link.invalid', reason: check.error, storeId: order.storeId }, 'invalid confirm link');
     return { ok: false };
   }
   return { ok: true, order };
@@ -49,13 +50,13 @@ export async function verifyConfirmToken(token: unknown, now = new Date()): Prom
  * (best effort, never fails the page) but NEVER changes confirmation state,
  * because link-preview bots fetch GET URLs (SPEC §8.2).
  */
-export async function loadConfirmPage(token: unknown, now = new Date()): Promise<VerifiedLink> {
-  const v = await verifyConfirmToken(token, now);
+export async function loadConfirmPage(token: unknown, now = new Date(), log: Logger = logger): Promise<VerifiedLink> {
+  const v = await verifyConfirmToken(token, now, log);
   if (v.ok) {
     try {
       await recordFirstView(v.order.id, v.order.storeId, now);
     } catch (err) {
-      logger.warn({ event: 'confirm_link.view_record_failed', storeId: v.order.storeId, err }, 'view record failed');
+      log.warn({ event: 'confirm_link.view_record_failed', storeId: v.order.storeId, err }, 'view record failed');
     }
   }
   return v;
@@ -68,15 +69,16 @@ export async function submitCustomerDecision(
   token: unknown,
   input: { kind: 'confirm'; note: unknown } | { kind: 'cancel'; reason: unknown },
   now = new Date(),
+  log: Logger = logger,
 ): Promise<CustomerDecisionResult> {
-  const v = await verifyConfirmToken(token, now);
+  const v = await verifyConfirmToken(token, now, log);
   if (!v.ok) return { ok: false, error: 'LINK_INVALID' };
   const decision =
     input.kind === 'confirm'
       ? { kind: 'confirm' as const, note: sanitizeNote(input.note) }
       : { kind: 'cancel' as const, reason: parseCancelReason(input.reason) };
   const res = await decideAsCustomer(v.order, decision, now);
-  logger.info(
+  log.info(
     { event: 'confirm_link.decision', storeId: v.order.storeId, orderId: v.order.id, kind: input.kind, result: res.ok ? 'ok' : res.error },
     'customer decision',
   );
@@ -94,6 +96,7 @@ export async function sellerLink(
   orderId: string,
   mode: 'issue' | 'regenerate',
   now = new Date(),
+  log: Logger = logger,
 ): Promise<SellerLinkResult> {
   const store = await getStore(storeId);
   if (!store) return { ok: false, error: 'NOT_FOUND' };
@@ -111,6 +114,6 @@ export async function sellerLink(
     amount: formatAmount(o.codAmountPaisa),
     link,
   });
-  logger.info({ event: `confirm_link.${mode}`, storeId, orderId }, 'confirm link issued');
+  log.info({ event: `confirm_link.${mode}`, storeId, orderId }, 'confirm link issued');
   return { ok: true, link, waUrl: waMeUrl(o.phoneE164, message), expiresAt: o.linkExpiresAt };
 }

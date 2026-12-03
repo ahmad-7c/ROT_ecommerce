@@ -10,6 +10,7 @@ import { loadConfirmPage } from '@/lib/confirm/service';
 import { formatRupees } from '@/lib/domain/money';
 import { maskPhone } from '@/lib/domain/phone';
 import { CANCEL_REASONS, CANCEL_REASON_LABELS, NOTE_MAX } from '@/lib/domain/text';
+import { requestLogger } from '@/lib/request-log';
 import { clientIpHash } from '@/lib/security/ip';
 import { hitRateLimit, RATE_LIMITS } from '@/lib/security/rate-limit';
 import { cancelOrderAction, confirmOrderAction } from './actions';
@@ -36,7 +37,8 @@ export default async function ConfirmPage({ params, searchParams }: PageProps<'/
     );
   }
 
-  const v = await loadConfirmPage(token);
+  const { log } = await requestLogger();
+  const v = await loadConfirmPage(token, new Date(), log);
   if (!v.ok) {
     return (
       <Shell>

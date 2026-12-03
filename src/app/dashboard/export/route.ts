@@ -8,7 +8,7 @@ import { getSession } from '@/lib/auth/session';
 import { exportOrders } from '@/lib/db/repo/orders';
 import { EXPORT_HEADERS, toCsv, toNationalPk } from '@/lib/domain/csv/export';
 import { formatAmount } from '@/lib/domain/money';
-import { logger } from '@/lib/logger';
+import { requestLogger } from '@/lib/request-log';
 
 const query = z.object({
   status: z.enum(['unsent', 'sent', 'confirmed', 'cancelled']).default('confirmed'),
@@ -16,6 +16,7 @@ const query = z.object({
 });
 
 export async function GET(req: NextRequest) {
+  const { log, elapsed } = await requestLogger();
   const session = await getSession();
   if (!session) return new Response('Unauthorized', { status: 401 });
   const q = query.safeParse({
@@ -38,7 +39,7 @@ export async function GET(req: NextRequest) {
       o.itemsSummary,
     ]),
   );
-  logger.info({ event: 'export.csv', storeId: session.storeId, rows: rows.length }, 'export');
+  log.info({ event: 'export.csv', storeId: session.storeId, durationMs: elapsed(), rows: rows.length }, 'export');
   const date = new Date().toISOString().slice(0, 10);
   return new Response('﻿' + csv, {
     headers: {

@@ -27,8 +27,8 @@ export function newErrorId(): string {
   return randomBytes(4).toString('hex');
 }
 
-export function logError(event: string, err: unknown, ctx: Record<string, unknown> = {}): string {
+export function logError(event: string, err: unknown, ctx: Record<string, unknown> = {}, log: pino.Logger = logger): string {
   const errorId = newErrorId();
-  logger.error({ ...ctx, event, errorId, err }, event);
+  log.error({ ...ctx, event, errorId, err }, event);
   return errorId;
 }

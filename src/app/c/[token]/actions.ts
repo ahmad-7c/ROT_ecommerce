@@ -7,6 +7,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { submitCustomerDecision } from '@/lib/confirm/service';
+import { requestLogger } from '@/lib/request-log';
 import { clientIpHash } from '@/lib/security/ip';
 import { hitRateLimit, RATE_LIMITS } from '@/lib/security/rate-limit';
 
@@ -22,13 +23,15 @@ async function guard(token: unknown): Promise<string> {
 
 export async function confirmOrderAction(token: string, form: FormData): Promise<void> {
   const t = await guard(token);
-  await submitCustomerDecision(t, { kind: 'confirm', note: form.get('note') });
+  const { log } = await requestLogger();
+  await submitCustomerDecision(t, { kind: 'confirm', note: form.get('note') }, new Date(), log);
   // The page reads the real state from the DB; `d` only says what was attempted.
   redirect(`/c/${t}?d=confirm`);
 }
 
 export async function cancelOrderAction(token: string, form: FormData): Promise<void> {
   const t = await guard(token);
-  await submitCustomerDecision(t, { kind: 'cancel', reason: form.get('reason') });
+  const { log } = await requestLogger();
+  await submitCustomerDecision(t, { kind: 'cancel', reason: form.get('reason') }, new Date(), log);
   redirect(`/c/${t}?d=cancel`);
 }
