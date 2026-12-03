@@ -4,20 +4,24 @@
  *
  * Two convenience jobs only:
  * 1. Signed-out visitors to /dashboard are redirected to /login early.
- * 2. Sliding cookie renewal: re-issue the session cookie with a fresh 30-day
- *    Max-Age. The DB row's expiry is the real limit; it's extended in getSession().
+ * 2. Sliding cookie renewal on page loads: re-issue the session cookie with a
+ *    fresh 30-day Max-Age. Never on POST: logout is a Server Action that deletes
+ *    this cookie, and re-issuing it in the same response would compete with that. The DB row's expiry is the real limit; it's extended in getSession().
  */
 import { NextResponse, type NextRequest } from 'next/server';
 
 const SESSION_COOKIE = 'rg_session';
+/** 32 random bytes as base64url; anything else was not issued by us. */
+const TOKEN_SHAPE = /^[A-Za-z0-9_-]{43}$/;
 const MAX_AGE_SEC = 30 * 86_400;
 
 export function proxy(request: NextRequest) {
   const token = request.cookies.get(SESSION_COOKIE)?.value;
-  if (!token) {
+  if (!token || !TOKEN_SHAPE.test(token)) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
   const res = NextResponse.next();
+  if (request.method !== 'GET') return res;
   res.cookies.set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
