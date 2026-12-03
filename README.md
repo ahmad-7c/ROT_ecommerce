@@ -107,7 +107,7 @@ pnpm lint && pnpm typecheck
 pnpm test:unit                  # domain unit tests
 pnpm test:unit:coverage         # enforces >= 90% line coverage on src/lib/domain (currently 100%)
 pnpm test:int                   # integration tests against the real test Postgres (.env.test)
-pnpm test:e2e                   # Playwright happy path (starts/reuses `pnpm dev`)
+pnpm test:e2e                   # Playwright: happy path + seller flows (starts/reuses `pnpm dev`)
 PW_CHANNEL=msedge pnpm test:e2e # use the installed Edge instead of downloading Chromium
 ```
 
@@ -120,7 +120,7 @@ CI (`.github/workflows/ci.yml`): install → lint → typecheck → unit (+cover
 ## Deploy (Vercel + Neon)
 
 1. Create a Neon project; copy the **pooled** connection string.
-2. Run migrations from your machine or CI (never at app start): `DATABASE_URL=<direct or pooled url> DATABASE_PREPARE=false pnpm tsx scripts/migrate.ts`
+2. Migrations run as a build step (`vercel.json` → `pnpm db:migrate:deploy`), on **production** deployments only and never at app start. A failed migration fails the build, so the previous version stays live. Give preview deployments their own database.
 3. Create a Vercel project from the repo; set the env vars above (`DATABASE_PREPARE=false`, `APP_URL=https://<your-domain>`).
 4. Deploy, then open `/api/health`.
 
@@ -133,7 +133,8 @@ CI (`.github/workflows/ci.yml`): install → lint → typecheck → unit (+cover
 - **Rate limits** (Postgres, atomic upsert): login 5/min per IP and per email, signup 3/h per IP, `/c/*` 30/min per IP, import 10/h per store. IPs and emails are hashed before use as keys.
 - **Input/output:** Zod on every action, form, CSV row, query param and env var. No `dangerouslySetInnerHTML`. Customer notes are stripped of control/bidi characters and capped at 200 chars. CSV export escapes formula prefixes (`= + - @ \t \r`).
 - **Headers:** CSP (`default-src 'self'`, `frame-ancestors 'none'`, `form-action 'self'`…), `nosniff`, `Permissions-Policy`, HSTS in production, `no-store` on dashboard and `/c/*`.
-- **Logging:** pino JSON with `event`, `storeId`, `durationMs`; never names, phones, addresses, tokens, session ids or CSV rows (plus a redact list as a safety net). Dev request logs skip `/c/*`.
+- **Review:** item-by-item check against the spec in [docs/security-review.md](docs/security-review.md).
+- **Logging:** pino JSON with `requestId`, `event`, `storeId`, `durationMs`; bound values are stripped from database errors (`db/safe-errors.ts`); never names, phones, addresses, tokens, session ids or CSV rows (plus a redact list as a safety net). Dev request logs skip `/c/*`.
 - **Money:** integer paisa end to end; amounts are parsed from strings without floats.
 
 ## Known limitations
