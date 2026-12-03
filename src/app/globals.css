@@ -54,9 +54,9 @@
 }
 
 :root {
-  /* Navy and white carry the product. Yellow marks attention and the main
-     action on navy. Green means confirmed; red means money lost. */
-  --tape: oklch(0.86 0.165 88);
+  /* Navy and white carry the product. Yellow marks attention and opens
+     and closes the landing page. Green means confirmed; red means money lost. */
+  --tape: oklch(0.865 0.172 92);
   --tape-foreground: oklch(0.2 0.05 262);
   --loss: oklch(0.5 0.19 27);
   --confirm: oklch(0.48 0.125 155);

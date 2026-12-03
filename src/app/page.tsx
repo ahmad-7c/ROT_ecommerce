@@ -14,8 +14,8 @@ import { display } from '@/lib/ui/fonts';
 // Selling copy rule: no invented reviews, customer counts or results. Every
 // claim must be something the product does; every amount is marked as an example.
 //
-// Colour rule: navy and white carry the page, yellow marks the main action on
-// navy, green means confirmed and red means money lost. Nothing else is coloured.
+// Colour rule: yellow opens and closes the page, navy and white carry everything
+// between. Green means confirmed and red means money lost. Nothing else is coloured.
 
 /** What sellers hear too late, and what the product does about it (cancel reasons come from /c). */
 const EXCUSES = [
@@ -48,49 +48,47 @@ const NO_ACCESS = ['Your store admin or its password', 'Your bank, payment or co
 const H2 = 'max-w-3xl text-3xl leading-[1.12] font-bold tracking-tight text-balance sm:text-[2.75rem]';
 const WRAP = 'mx-auto max-w-6xl px-4 lg:px-8';
 const BAND = 'py-20 lg:py-28';
-const CTA = buttonVariants({ size: 'lg', className: 'bg-tape text-tape-foreground hover:bg-tape/85' });
+const CTA = buttonVariants({ size: 'lg', className: 'bg-sidebar text-white hover:bg-sidebar-accent' });
 
 export default async function Home() {
   if (await getSession()) redirect('/dashboard');
   return (
     <div className={`${display.variable} flex flex-1 flex-col bg-card font-display`}>
-      <div className="bg-sidebar text-sidebar-foreground">
+      <div className="bg-tape text-tape-foreground">
         <header className={`${WRAP} flex items-center justify-between gap-6 py-5`}>
-          <span className="text-white">
-            <Brand />
-          </span>
+          <Brand onTape />
           <nav aria-label="Page" className="ml-auto hidden gap-7 text-sm font-medium md:flex">
-            <a href="#cost" className="hover:text-white">
+            <a href="#cost" className="underline-offset-4 hover:underline">
               What returns cost
             </a>
-            <a href="#how" className="hover:text-white">
+            <a href="#how" className="underline-offset-4 hover:underline">
               How it works
             </a>
-            <a href="#data" className="hover:text-white">
+            <a href="#data" className="underline-offset-4 hover:underline">
               Your data
             </a>
-            <a href="#contact" className="hover:text-white">
+            <a href="#contact" className="underline-offset-4 hover:underline">
               Contact
             </a>
           </nav>
-          <Link href="/login" className="rounded-md border border-sidebar-border px-4 py-2 text-sm font-semibold text-white hover:bg-sidebar-accent">
+          <Link href="/login" className="rounded-md border border-tape-foreground px-4 py-2 text-sm font-semibold hover:bg-black/10">
             Log in
           </Link>
         </header>
         <section className={`${WRAP} grid items-center gap-14 pt-12 pb-20 lg:grid-cols-[1.25fr_1fr] lg:pt-20 lg:pb-28`}>
           <div>
-            <h1 className="text-[2.75rem] leading-[1.04] font-bold tracking-[-0.03em] text-balance text-white sm:text-7xl">
+            <h1 className="text-5xl leading-[0.98] font-black [word-spacing:0.08em] text-balance font-stretch-[80%] sm:text-7xl">
               The parcel came back. You paid both ways.
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed">
               You paid for the ad, the packing, the delivery there and the delivery back, all for an order nobody accepted. RTO Guard helps you
-              ask the customer on WhatsApp <strong className="text-white">before</strong> you ship.
+              ask the customer on WhatsApp <strong>before</strong> you ship.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Link href="/signup" className={CTA}>
                 Create your store <ArrowRight aria-hidden />
               </Link>
-              <a href="#cost" className="font-semibold text-white underline underline-offset-4">
+              <a href="#cost" className="font-semibold underline underline-offset-4">
                 See what returns cost you
               </a>
             </div>
@@ -199,9 +197,9 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="bg-sidebar text-sidebar-foreground">
+        <section className="bg-tape text-tape-foreground">
           <div className={`${WRAP} ${BAND}`}>
-            <h2 className={`${H2} text-white`}>Your next order is on its way. Ask before you ship it.</h2>
+            <h2 className={H2}>Your next order is on its way. Ask before you ship it.</h2>
             <p className="mt-4 mb-8 max-w-xl text-lg">Start with one order and your own phone number, and see exactly what your customer sees.</p>
             <Link href="/signup" className={CTA}>
               Create your store <ArrowRight aria-hidden />

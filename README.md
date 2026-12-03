@@ -20,7 +20,7 @@ Public pages: the landing page sells from the seller's own pain (a returned parc
 
 The import page explains where to get the order file for Shopify, Instagram/WhatsApp, Excel/Google Sheets and other websites.
 
-Theme: navy and white carry the product, yellow marks attention and the main action on navy, green means confirmed and red means money lost. The colour tokens are in `src/app/globals.css`. The seller side uses Archivo for headlines and text, fetched from Google at build time and self-hosted; the customer page does not load it.
+Theme: navy and white carry the product, yellow marks attention and opens and closes the landing page, green means confirmed and red means money lost. The colour tokens are in `src/app/globals.css`. The seller side uses Archivo for headlines and text, fetched from Google at build time and self-hosted; the customer page does not load it.
 
 Full specification: [SPEC.md](SPEC.md) · Decisions: [docs/adr](docs/adr)
 
