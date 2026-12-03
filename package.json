@@ -15,6 +15,7 @@
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "dotenv -e .env.local -- tsx scripts/migrate.ts",
+    "db:migrate:deploy": "tsx scripts/migrate.ts --vercel-production-only",
     "db:migrate:test": "dotenv -e .env.test -- tsx scripts/migrate.ts",
     "db:seed": "dotenv -e .env.local -- tsx --conditions=react-server scripts/seed.ts"
   },

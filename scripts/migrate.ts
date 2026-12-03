@@ -8,6 +8,11 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import postgres from 'postgres';
 
 async function main() {
+  // Vercel build step (vercel.json): preview builds must not touch the production DB.
+  if (process.argv.includes('--vercel-production-only') && process.env.VERCEL_ENV !== 'production') {
+    console.log('not a production deployment: migrations skipped');
+    return;
+  }
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('DATABASE_URL is required');
   const client = postgres(url, { max: 1, prepare: process.env.DATABASE_PREPARE !== 'false', onnotice: () => {} });
