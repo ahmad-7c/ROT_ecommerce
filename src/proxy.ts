@@ -22,6 +22,10 @@ export function proxy(request: NextRequest) {
   }
   const res = NextResponse.next();
   if (request.method !== 'GET') return res;
+  // Background fetches (link prefetches) can finish after logout and would bring
+  // the deleted cookie back, so only full page loads renew it.
+  const dest = request.headers.get('sec-fetch-dest');
+  if (dest && dest !== 'document') return res;
   res.cookies.set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
