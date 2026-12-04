@@ -1,4 +1,4 @@
-/** Login/logout, settings, bulk actions, link regeneration and customer cancel. */
+/** Login/logout, admin hidden, settings, bulk actions, link regeneration and customer cancel. */
 import { expect, test } from '@playwright/test';
 
 test('account, settings, bulk actions, regenerated link, customer cancel', async ({ page, context, browser }) => {
@@ -6,6 +6,10 @@ test('account, settings, bulk actions, regenerated link, customer cancel', async
   const password = 'e2e-test-passphrase-123';
   page.on('dialog', (d) => void d.accept());
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+
+  // Signed-out visitors to /admin go to login.
+  await page.goto('/admin');
+  await expect(page).toHaveURL(/\/login$/);
 
   await page.goto('/signup');
   await page.getByLabel('Store name').fill('E2E Flows');
@@ -30,6 +34,11 @@ test('account, settings, bulk actions, regenerated link, customer cancel', async
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Log in' }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
+
+  // /admin is hidden from ordinary sellers: no link, and a 404 (the admin view is covered by integration tests).
+  await expect(page.getByRole('link', { name: 'Admin' })).toHaveCount(0);
+  expect((await page.goto('/admin'))?.status()).toBe(404);
+  await page.goto('/dashboard');
 
   // Settings persist.
   await page.goto('/dashboard/settings');

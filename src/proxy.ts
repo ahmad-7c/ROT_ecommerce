@@ -3,7 +3,7 @@
  * route handler calls requireSession()/getSession() itself (SPEC §10.1).
  *
  * Two convenience jobs only:
- * 1. Signed-out visitors to /dashboard are redirected to /login early.
+ * 1. Signed-out visitors to /dashboard and /admin are redirected to /login early.
  * 2. Sliding cookie renewal on page loads: re-issue the session cookie with a
  *    fresh 30-day Max-Age. Never on POST: logout is a Server Action that deletes
  *    this cookie, and re-issuing it in the same response would compete with that. The DB row's expiry is the real limit; it's extended in getSession().
@@ -37,5 +37,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard', '/dashboard/:path*'],
+  matcher: ['/dashboard', '/dashboard/:path*', '/admin', '/admin/:path*'],
 };
