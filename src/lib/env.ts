@@ -4,6 +4,7 @@ import 'server-only';
  * anything is missing or weak.
  */
 import { z } from 'zod';
+import { parseAdminEmails } from './domain/admin';
 
 /** Secrets must carry >= 32 bytes of entropy; we require >= 43 base64url chars (32 bytes). */
 const secret = z
@@ -22,6 +23,8 @@ const schema = z.object({
     .transform((u) => u.replace(/\/+$/, '')),
   CONFIRM_TOKEN_SECRET: secret,
   IP_HASH_SALT: secret,
+  /** Comma-separated emails that may open /admin. Empty = nobody. */
+  ADMIN_EMAILS: z.string().optional().transform(parseAdminEmails),
   LOG_LEVEL: z.enum(['trace', 'debug', 'info', 'warn', 'error', 'silent']).default('info'),
 });
 

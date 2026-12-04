@@ -69,3 +69,9 @@ export async function extendSession(idHash: string, expiresAt: Date): Promise<vo
 export async function deleteSession(idHash: string): Promise<void> {
   await db.delete(sessions).where(eq(sessions.id, idHash));
 }
+
+/** The signed-in user's email, for the admin check. */
+export async function findUserEmail(userId: string): Promise<string | null> {
+  const [row] = await db.select({ email: users.email }).from(users).where(eq(users.id, userId)).limit(1);
+  return row?.email ?? null;
+}
