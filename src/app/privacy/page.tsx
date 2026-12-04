@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <SiteShell>
       <h1 className="text-4xl font-bold tracking-tight">Privacy policy</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Last updated 3 December 2026</p>
+      <p className="mt-2 text-sm text-muted-foreground">Last updated 4 December 2026</p>
 
       <div className="mt-8 rounded-2xl bg-accent p-5 text-accent-foreground">
         <h2 className="text-lg font-semibold">Our guarantee</h2>
@@ -60,6 +60,10 @@ export default function PrivacyPage() {
             <li>
               <strong>The companies that host the service.</strong> The website runs on Vercel and the database on Neon. They store and process
               data for us.
+            </li>
+            <li>
+              <strong>Us, as account counts.</strong> Our admin page shows each store’s name, sign-up email, sign-up date and how many orders
+              it has added and confirmed. It does not show the orders themselves or any customer’s details.
             </li>
             <li>
               <strong>Us, only when needed.</strong> Whoever runs the service can technically reach the database. We open it only to fix a

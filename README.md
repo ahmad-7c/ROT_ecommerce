@@ -104,6 +104,7 @@ To test the customer page on a phone, set `APP_URL` to your LAN address (e.g. `h
 | `CONFIRM_TOKEN_SECRET` | ✅ | ≥ 32 random bytes. Rotating it invalidates all outstanding links. |
 | `IP_HASH_SALT` | ✅ | ≥ 32 random bytes. Salt for hashing client IPs. |
 | `SEED_DEMO_PASSWORD` | seed only | Password for the demo account. |
+| `ADMIN_EMAILS` | | Comma-separated emails that can open `/admin` (account list and order counts, no order or customer details). Sign up with the email first. Empty = no admin. |
 | `LOG_LEVEL` | | `trace`…`error`, `silent`. Default `info`. |
 
 The app validates these with Zod at startup and refuses to run if any is missing or too short.
